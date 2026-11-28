@@ -463,6 +463,13 @@
       .stat-grid { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 6px; color: var(--text); font-size: 0.8rem; }
       .stat-grid em { color: var(--muted); }
       .tabbar { flex-wrap: wrap; }
+      .stu-sub { margin-top: 34px; }
+      .rv-tex { font-size: 0.9rem; line-height: 1.7; }
+      .rv-row { margin: 3px 0; }
+      .rv-num { font-size: 0.78rem; color: var(--muted); }
+      .rv-body { flex-direction: column; align-items: stretch; }
+      .iso-text { font: inherit; font-size: 0.8rem; width: 120px; padding: 2px 5px; border: 1px solid var(--line); }
+      .live-read .katex, .frames-note .katex { font-size: 1.02em; }
       .live-read { font-size: 0.72rem; color: var(--muted); line-height: 1.5; text-align: left; max-width: 640px; font-variant-numeric: tabular-nums; }
       .rays-readout #rays-triads { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.76rem; }
       .rays-tri { color: var(--muted); }
@@ -552,6 +559,9 @@
         * { transition: none !important; }
       }
     </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   </head>
   <body>
     <div class="utilitybar">
@@ -1299,6 +1309,52 @@
                 </div>
                 <div class="live-read" id="pca-read" aria-live="polite"></div>
               </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Gumbel Fluctuations of Cover Times</strong>
+                  <span class="credit">Near-collisions of Dyson Brownian motion on the circle &middot; Interactive</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="gum-canvas" width="340" height="340" class="st-canvas" style="max-width:340px" aria-label="Ten particles on a circle moving by Dyson Brownian motion, their spacings turning gold once they come closer than epsilon"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-buttons"><button type="button" id="gum-run">Pause</button><button type="button" id="gum-new">Restart</button></div>
+                    <div class="frames-modes la-inline" role="radiogroup" aria-label="Simulation"><label><input type="radio" name="gum-data" value="n16" checked /> n = 16, nε = 0.03</label><label><input type="radio" name="gum-data" value="n64" /> n = 64, nε = 0.25</label></div>
+                    <div class="frames-modes la-inline" role="radiogroup" aria-label="Quantity"><label><input type="radio" name="gum-view" value="cov" checked /> cover time</label><label><input type="radio" name="gum-view" value="ind" /> single spacings</label></div>
+                    <canvas id="gum-plot" width="360" height="220" class="st-canvas" style="max-width:360px" aria-label="Histogram of normalized cover times with the Gumbel density"></canvas>
+                    <p class="frames-note" id="gum-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Which Genes Should a Panel Measure?</strong>
+                  <span class="credit">Exact error, information floor and pilot size &middot; with Enrique Hern&aacute;ndez-Lemus &middot; Interactive</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="panel-canvas" width="300" height="300" class="st-canvas" style="max-width:300px" aria-label="Genes plotted by their loadings, with the chosen panel in gold"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-sliders"><label>latent factors <em>K</em> <input type="range" id="panel-K" min="1" max="6" step="1" value="3" /> <span id="panel-Kv"></span></label><label>gene noise <input type="range" id="panel-s" min="0.3" max="2.5" step="0.05" value="1.2" /> <span id="panel-sv"></span></label><label>panel size <em>m</em> <input type="range" id="panel-m" min="1" max="60" step="1" value="12" /> <span id="panel-mv"></span></label><label>pilot tumours <em>n</em> <input type="range" id="panel-n" min="15" max="400" step="1" value="60" /> <span id="panel-nv"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="panel-new">New genome</button></div>
+                    <canvas id="panel-plot" width="360" height="230" class="st-canvas" style="max-width:360px" aria-label="Error of greedy and random gene panels against panel size, with the information floor"></canvas>
+                    <p class="frames-note" id="panel-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>How Much of a Hi-C Map Is Structure?</strong>
+                  <span class="credit">Chromatin compartments, Poisson noise and a random-matrix null &middot; with Enrique Hern&aacute;ndez-Lemus &middot; Interactive</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="hic-canvas" width="300" height="300" class="st-canvas" style="max-width:300px" aria-label="A simulated Hi-C contact map with its Pearson residuals and compartment tracks"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-sliders"><label>contacts (log<sub>10</sub>) <input type="range" id="hic-d" min="4" max="7" step="0.1" value="5.3" /> <span id="hic-dv"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="hic-resample">New library</button><button type="button" id="hic-new">New genome</button></div>
+                    <canvas id="hic-plot" width="360" height="230" class="st-canvas" style="max-width:360px" aria-label="Eigenvalues of the residual matrix against the semicircle"></canvas>
+                    <p class="frames-note" id="hic-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Elliptic Curve</strong>
                 <span class="credit">Algebraic Geometry &middot; Interactive &middot; drag <em>P</em> and <em>Q</em> along the curve</span>
@@ -1396,10 +1452,11 @@
               <button type="button" class="stu-btn is-on" data-sec="stu-la">Linear Algebra</button>
               <button type="button" class="stu-btn" data-sec="stu-prob">Probability</button>
               <button type="button" class="stu-btn" data-sec="stu-stats">Inferential Statistics</button>
+              <button type="button" class="stu-btn" data-sec="stu-ode">Differential Equations</button>
             </div>
             <div class="stu-sec" id="stu-la">
             <h3>Linear Algebra You Can Move</h3>
-            <p>What the determinant measures, how to decide whether vectors are linearly independent, and what vector spaces look like. Drag the vectors, change the numbers, turn the figures in space.</p>
+            <p>What the determinant measures, how to decide whether vectors are linearly independent, and what vector spaces look like. For a \(2\times2\) matrix \(\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc\) is the signed area of the image of the unit square, and \(\det A\ne0\) exactly when the columns are linearly independent: \(c_1v_1+\dots+c_kv_k=0\) only for \(c_1=\dots=c_k=0\). Drag the vectors, change the numbers, turn the figures in space.</p>
             <div class="math-grid">
               <div class="formula frames-widget">
                 <div class="frames-head">
@@ -1534,7 +1591,7 @@
           </div>
           <div class="stu-sec" id="stu-prob" hidden>
             <h3>Probability: Urns and Classical Problems</h3>
-            <p>Urns, the Galton board, birthdays, Monty Hall, Buffon&rsquo;s needle, Bayes&rsquo; theorem and the gambler&rsquo;s ruin: simulate them and compare with the exact answer.</p>
+            <p>Urns, the Galton board, birthdays, Monty Hall, Buffon&rsquo;s needle, Bayes&rsquo; theorem and the gambler&rsquo;s ruin: simulate them and compare with the exact answer. In the classical model \(\mathbb P(A)=|A|/|\Omega|\); conditioning is \(\mathbb P(A\mid B)=\mathbb P(A\cap B)/\mathbb P(B)\), and Bayes&rsquo; theorem reads \(\mathbb P(B\mid A)=\mathbb P(A\mid B)\mathbb P(B)/\mathbb P(A)\).</p>
             <div class="math-grid">
               <div class="formula frames-widget">
                 <div class="frames-head">
@@ -1595,10 +1652,64 @@
                 <div class="live-read" id="ruin-read" aria-live="polite"></div>
               </div>
             </div>
+            <h3 class="stu-sub">Random Variables, Moments and Characteristic Functions</h3>
+            <p>A random variable \(X\) has distribution function \(F(x)=\mathbb P(X\le x)\). It is <em>discrete</em> when \(\mathbb P(X=k)=p(k)\) with \(\sum_k p(k)=1\), and <em>absolutely continuous</em> when \(F(x)=\int_{-\infty}^x f(u)\,du\) for a density \(f\ge0\). Its moments are \(\mathbb E X^k\), its variance \(\operatorname{Var}X=\mathbb E(X-\mathbb E X)^2\), and its characteristic function \(\varphi_X(t)=\mathbb E\,e^{itX}\) always exists and determines the distribution.</p>
+            <div class="math-grid">
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>A Gallery of Random Variables</strong>
+                  <span class="credit">Discrete and absolutely continuous &middot; density, distribution function, moments and characteristic function</span>
+                </div>
+                <div class="frames-body rv-body">
+                  <canvas id="rv-canvas" width="640" height="270" class="st-canvas" style="max-width:640px" aria-label="Density or mass function and distribution function of the chosen random variable"></canvas>
+                  <div class="frames-side">
+                    <label class="cm-disc">distribution <select id="rv-dist"></select></label>
+                    <div class="frames-sliders" id="rv-params"></div>
+                    <div class="frames-buttons"><button type="button" id="rv-sample">Draw 2000</button></div>
+                    <div class="frames-readout rv-tex" id="rv-tex" aria-live="polite"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>The Characteristic Function</strong>
+                <span class="credit">Averaging points on the unit circle &middot; \(\varphi_X(t)=\mathbb E\,e^{itX}\)</span>
+                <canvas id="cf-canvas" width="640" height="300" class="" aria-label="Points exp(itX) on the unit circle, their mean, and the graph of the characteristic function"></canvas>
+                <div class="live-controls"><label>distribution <select id="cf-dist"></select></label><label><em>t</em> <input type="range" id="cf-t" min="-8" max="8" step="0.02" value="1.2" /> <span id="cf-tv"></span></label><button type="button" id="cf-play">Sweep t</button><button type="button" id="cf-new">New draws</button></div>
+                <div class="live-read" id="cf-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Moments and Chebyshev</strong>
+                <span class="credit">How far from the mean?</span>
+                <canvas id="cheb-canvas" width="300" height="230" class="" aria-label="A density with its tails beyond k standard deviations shaded"></canvas>
+                <div class="live-controls"><label>distribution <select id="cheb-dist"></select></label><label><em>k</em> <input type="range" id="cheb-k" min="1" max="4" step="0.05" value="2" /> <span id="cheb-kv"></span></label></div>
+                <div class="live-read" id="cheb-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Inverse Transform Sampling</strong>
+                <span class="credit">From a uniform to any distribution</span>
+                <canvas id="inv-canvas" width="300" height="260" class="" aria-label="Uniform draws mapped through the inverse distribution function"></canvas>
+                <div class="live-controls"><label><select id="inv-dist"></select></label><button type="button" id="inv-10">10 draws</button><button type="button" id="inv-1000">1000 draws</button></div>
+                <div class="live-read" id="inv-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Density of a Sum</strong>
+                <span class="credit">Convolution and the central limit theorem</span>
+                <canvas id="conv-canvas" width="300" height="240" class="" aria-label="Standardized density of a sum of independent variables against the normal density"></canvas>
+                <div class="live-controls"><label><input type="radio" name="conv-kind" value="unif" checked /> uniform</label><label><input type="radio" name="conv-kind" value="expo" /> exponential</label><label><input type="radio" name="conv-kind" value="bimod" /> U-shaped</label><label><em>n</em> <input type="range" id="conv-n" min="1" max="30" step="1" value="3" /> <span id="conv-nv"></span></label></div>
+                <div class="live-read" id="conv-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Bivariate Normal</strong>
+                <span class="credit">Correlation, marginals and conditionals &middot; click to move x</span>
+                <canvas id="biv-canvas" width="300" height="300" class="la-click" aria-label="Contours and sample of a bivariate normal with its regression line and a conditional density"></canvas>
+                <div class="live-controls"><label>correlation &rho; <input type="range" id="biv-r" min="-0.95" max="0.95" step="0.05" value="0.6" /> <span id="biv-rv"></span></label></div>
+                <div class="live-read" id="biv-read" aria-live="polite"></div>
+              </div>
+            </div>
           </div>
           <div class="stu-sec" id="stu-stats" hidden>
             <h3>Inferential Statistics: From Data to Decisions</h3>
-            <p>From describing a sample to estimating with confidence and testing hypotheses: every figure draws new data each time you ask.</p>
+            <p>From describing a sample to estimating with confidence and testing hypotheses: every figure draws new data each time you ask. From a sample \(x_1,\dots,x_n\) we compute \(\bar x=\frac1n\sum x_i\) and \(s^2=\frac1{n-1}\sum(x_i-\bar x)^2\); the interval \(\bar x\pm t^*_{n-1}\,s/\sqrt n\) covers \(\mu\) with the chosen confidence, and the test of \(H_0:\mu=\mu_0\) uses \(t=(\bar x-\mu_0)/(s/\sqrt n)\).</p>
             <div class="math-grid">
               <div class="formula gallery-item gallery-live gallery-wide">
                 <strong>1 &middot; Describing Data</strong>
@@ -1648,6 +1759,26 @@
                 <canvas id="pv-canvas" width="300" height="230" class="" aria-label="Histogram of p-values from many tests"></canvas>
                 <div class="live-controls"><label>true effect &delta; <input type="range" id="pv-d" min="0" max="1" step="0.05" value="0" /> <span id="pv-dv"></span></label><button type="button" id="pv-1000">1000 more tests</button><button type="button" id="pv-reset">Reset</button></div>
                 <div class="live-read" id="pv-read" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <div class="stu-sec" id="stu-ode" hidden>
+            <h3>Differential Equations: Isoclines and Phase Planes</h3>
+            <p>A first-order equation \(y'=f(x,y)\) assigns a slope to every point of the plane. The curves \(f(x,y)=c\) on which that slope is constant are the <em>isoclines</em>; a solution crosses the isocline \(f=c\) with slope exactly \(c\). For a system \(x'=F(x,y),\ y'=G(x,y)\) the isoclines \(F=0\) and \(G=0\) are the <em>nullclines</em>, and the equilibria are their intersections.</p>
+            <div class="math-grid">
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Isoclines of \(y'=f(x,y)\)</strong>
+                <span class="credit">Slopes, isoclines and solutions &middot; click to draw a solution</span>
+                <canvas id="iso-canvas" width="560" height="420" class="la-click" aria-label="Isoclines of a first-order differential equation with slope marks and solution curves"></canvas>
+                <div class="live-controls"><label>equation <select id="iso-eq"><option value="a">y' = x − y</option><option value="b">y' = x² + y² − 1</option><option value="c">y' = y(1 − y)</option><option value="d">y' = −x/y</option><option value="e">y' = xy</option><option value="f">y' = sin x − y/2</option><option value="g">y' = y² − x</option><option value="custom">your own:</option></select></label><label>y' = <input type="text" id="iso-custom" value="x*sin(y)" disabled class="iso-text" aria-label="Right-hand side f(x, y)" /></label><label>slope <em>c</em> <input type="range" id="iso-c" min="-3" max="3" step="0.05" value="1" /> <span id="iso-cv"></span></label><label><input type="checkbox" id="iso-field" /> direction field</label><button type="button" id="iso-clear">Clear solutions</button></div>
+                <div class="live-read" id="iso-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>The Phase Plane</strong>
+                <span class="credit">Nullclines, equilibria and trajectories of planar systems &middot; click to start a trajectory</span>
+                <canvas id="phase-canvas" width="420" height="420" class="la-click" aria-label="Phase plane with direction field, nullclines and trajectories"></canvas>
+                <div class="live-controls"><label>system <select id="phase-sys"><option value="lin">linear x' = Ax</option><option value="pend">damped pendulum</option><option value="lv">Lotka–Volterra</option><option value="vdp">Van der Pol</option></select></label><label><em>a</em> <input type="range" id="phase-a" min="-2" max="2" step="0.1" value="0.5" /> <span id="phase-av"></span></label><label><em>b</em> <input type="range" id="phase-b" min="-2" max="2" step="0.1" value="-1" /> <span id="phase-bv"></span></label><label><em>c</em> <input type="range" id="phase-c" min="-2" max="2" step="0.1" value="1" /> <span id="phase-cv"></span></label><label><em>d</em> <input type="range" id="phase-d" min="-2" max="2" step="0.1" value="-0.5" /> <span id="phase-dv"></span></label><button type="button" id="phase-saddle">Saddle</button><button type="button" id="phase-node">Node</button><button type="button" id="phase-spiral">Spiral</button><button type="button" id="phase-centre">Centre</button><button type="button" id="phase-clear">Clear</button></div>
+                <div class="live-read" id="phase-read" aria-live="polite"></div>
               </div>
             </div>
           </div>
@@ -2454,10 +2585,14 @@
         draw();
       })();
     </script>
-    <script src="gallery.js?v=3" defer></script>
-    <script src="students.js?v=2" defer></script>
-    <script src="prob.js?v=2" defer></script>
+    <script src="gallery.js?v=4" defer></script>
+    <script src="students.js?v=3" defer></script>
+    <script src="prob.js?v=3" defer></script>
     <script src="stats.js?v=2" defer></script>
+    <script src="rv.js?v=1" defer></script>
+    <script src="ode.js?v=1" defer></script>
+    <script src="research.js?v=1" defer></script>
+    <script src="tex.js?v=1" defer></script>
     <script>
       (function () {
         var btns = document.querySelectorAll('.stu-btn');
@@ -2467,7 +2602,7 @@
         }
         btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.sec); }); });
         var h = (location.hash || '').replace('#', '');
-        if (h === 'probability' || h === 'statistics') { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(h === 'probability' ? 'stu-prob' : 'stu-stats'); }
+        if (h === 'probability' || h === 'statistics' || h === 'equations') { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(h === 'probability' ? 'stu-prob' : h === 'equations' ? 'stu-ode' : 'stu-stats'); }
       })();
     </script>
   </body>
