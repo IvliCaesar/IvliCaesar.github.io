@@ -439,6 +439,22 @@
       .live-controls input[type="range"] { width: 92px; accent-color: var(--navy-2); }
       .live-controls button { font: inherit; font-size: 0.74rem; padding: 3px 9px; border: 1px solid var(--navy-2); background: var(--panel); color: var(--navy-2); cursor: pointer; }
       .live-controls button:hover { background: var(--navy-2); color: #fff; }
+      .la-canvas { width: 380px; height: 380px; max-width: 100%; touch-action: none; border: 1px solid var(--line); background: #fff; }
+      .la-3d { cursor: grab; }
+      .la-click { cursor: pointer; }
+      .la-inline { flex-direction: row; gap: 16px; }
+      .mtx { display: inline-grid; grid-template-columns: repeat(var(--c), auto); gap: 2px 14px; padding: 4px 10px; margin: 0 4px; border-left: 2px solid var(--navy-2); border-right: 2px solid var(--navy-2); border-radius: 7px; font-variant-numeric: tabular-nums; text-align: right; vertical-align: middle; font-size: 0.86rem; }
+      .mtx .pivot { color: #fff; background: var(--gold); border-radius: 3px; padding: 0 4px; }
+      .det-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+      .mtx-in { display: grid; grid-template-columns: repeat(3, 64px); gap: 5px 8px; justify-content: start; }
+      .mtx-h { font-family: var(--serif); font-style: italic; font-size: 0.86rem; text-align: center; }
+      .mtx-in input { width: 64px; box-sizing: border-box; font: inherit; font-size: 0.86rem; padding: 3px 4px; text-align: center; border: 1.5px solid; border-radius: 4px; background: #fff; color: var(--text); }
+      .mtx-in input:disabled { opacity: 0.35; }
+      .rr-steps { max-height: 230px; overflow-y: auto; border: 1px solid var(--line); background: var(--panel); padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
+      .rr-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.78rem; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
+      .rr-step:last-child { border-bottom: 0; }
+      .rr-op { color: var(--navy-2); font-weight: 600; }
+      .rel { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--navy-2); white-space: nowrap; }
       .live-read { font-size: 0.72rem; color: var(--muted); line-height: 1.5; text-align: left; max-width: 640px; font-variant-numeric: tabular-nums; }
       .rays-readout #rays-triads { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.76rem; }
       .rays-tri { color: var(--muted); }
@@ -599,6 +615,7 @@
         <button class="tab-btn" type="button" role="tab" data-tab="teaching" aria-selected="false">Teaching</button>
         <button class="tab-btn" type="button" role="tab" data-tab="research" aria-selected="false">Research</button>
         <button class="tab-btn" type="button" role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
+        <button class="tab-btn" type="button" role="tab" data-tab="students" aria-selected="false">Gallery for Students</button>
         <button class="tab-btn" type="button" role="tab" data-tab="cv" aria-selected="false">CV</button>
         <button class="tab-btn" type="button" role="tab" data-tab="ruso" aria-selected="false">Ruso</button>
         <button class="tab-btn" type="button" role="tab" data-tab="presentations" aria-selected="false">Presentations</button>
@@ -1358,10 +1375,156 @@
         </div>
       </div>
 
-      <div id="panel-cv" class="tab-panel" role="tabpanel" tabindex="0">
+      <div id="panel-students" class="tab-panel" role="tabpanel" tabindex="0">
         <div class="container">
           <div class="section-head">
             <span class="section-num">05</span>
+            <span class="section-tag">Gallery for Students</span>
+          </div>
+          <div class="section-rule"></div>
+
+          <section class="institutional-panel institutional-panel--gallery" id="students-gallery">
+            <h3>Linear Algebra You Can Move</h3>
+            <p>What the determinant measures, how to decide whether vectors are linearly independent, and what vector spaces look like. Drag the vectors, change the numbers, turn the figures in space.</p>
+            <div class="math-grid">
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>What the Determinant Measures</strong>
+                  <span class="credit">2 &times; 2 matrices &middot; Interactive &middot; drag the tips of <em>Ae</em>₁ and <em>Ae</em>₂</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="det2-canvas" width="380" height="380" class="la-canvas" aria-label="The plane deformed by a 2 by 2 matrix, with the image of the unit square and its signed area"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-readout" id="det2-read" aria-live="polite"></div>
+                    <div class="frames-sliders"><label>from <em>I</em> to <em>A</em> <input type="range" id="det2-t" min="0" max="100" value="100" /></label></div>
+                    <div class="frames-buttons">
+                      <button type="button" id="det2-play">Play</button>
+                      <button type="button" id="det2-rot">Rotation</button>
+                      <button type="button" id="det2-shear">Shear</button>
+                      <button type="button" id="det2-scale">Scaling</button>
+                      <button type="button" id="det2-refl">Reflection</button>
+                      <button type="button" id="det2-sing">Singular</button>
+                    </div>
+                    <p class="frames-note" id="det2-note"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>The Determinant as a Volume</strong>
+                  <span class="credit">3 &times; 3 matrices &middot; Interactive &middot; edit the columns, drag to turn the box</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="det3-canvas" width="380" height="380" class="la-canvas la-3d" aria-label="The parallelepiped spanned by the columns of a 3 by 3 matrix, with the unit cube"></canvas>
+                  <div class="frames-side">
+                    <div class="mtx-in" role="group" aria-label="Matrix entries"><span class="mtx-h" style="color:#b23a48">Ae₁</span><span class="mtx-h" style="color:#2b5ea7">Ae₂</span><span class="mtx-h" style="color:#2e7d5b">Ae₃</span><input type="number" step="0.5" id="det3-00" value="1.5" style="border-color:#b23a48" aria-label="row 1, column 1" /><input type="number" step="0.5" id="det3-01" value="0.5" style="border-color:#2b5ea7" aria-label="row 1, column 2" /><input type="number" step="0.5" id="det3-02" value="0" style="border-color:#2e7d5b" aria-label="row 1, column 3" /><input type="number" step="0.5" id="det3-10" value="0" style="border-color:#b23a48" aria-label="row 2, column 1" /><input type="number" step="0.5" id="det3-11" value="1.5" style="border-color:#2b5ea7" aria-label="row 2, column 2" /><input type="number" step="0.5" id="det3-12" value="0.5" style="border-color:#2e7d5b" aria-label="row 2, column 3" /><input type="number" step="0.5" id="det3-20" value="0.5" style="border-color:#b23a48" aria-label="row 3, column 1" /><input type="number" step="0.5" id="det3-21" value="0" style="border-color:#2b5ea7" aria-label="row 3, column 2" /><input type="number" step="0.5" id="det3-22" value="1" style="border-color:#2e7d5b" aria-label="row 3, column 3" /></div>
+                    <div class="frames-sliders"><label>flatten the box <input type="range" id="det3-s" min="0" max="100" value="0" /></label></div>
+                    <div class="frames-readout" id="det3-read" aria-live="polite"></div>
+                    <div class="frames-buttons">
+                      <button type="button" id="det3-id">Identity</button>
+                      <button type="button" id="det3-shear">Shear</button>
+                      <button type="button" id="det3-swap">Swap two columns</button>
+                      <button type="button" id="det3-rand">Random</button>
+                    </div>
+                    <p class="frames-note">The columns are the images of the three basis vectors, and the unit cube goes to the box they span. Its volume is |det <em>A</em>|, the sign says whether the columns keep the orientation of <em>e</em>₁, <em>e</em>₂, <em>e</em>₃, and swapping two columns changes the sign. Push the slider: when the third column falls into the plane of the other two the box flattens and the determinant becomes 0.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Are the Vectors Linearly Independent?</strong>
+                  <span class="credit">Gaussian elimination in exact fractions &middot; Interactive &middot; type the vectors, drag to turn the picture</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="ind-canvas" width="380" height="380" class="la-canvas la-3d" aria-label="The vectors in space and the line, plane or space they span"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-modes la-inline" role="radiogroup" aria-label="Number of vectors">
+                      <label><input type="radio" name="ind-k" value="2" /> two vectors</label>
+                      <label><input type="radio" name="ind-k" value="3" checked /> three vectors</label>
+                    </div>
+                    <div class="mtx-in" role="group" aria-label="Matrix entries"><span class="mtx-h" style="color:#b23a48">v₁</span><span class="mtx-h" style="color:#2b5ea7">v₂</span><span class="mtx-h" style="color:#2e7d5b">v₃</span><input type="number" step="1" id="ind-00" value="1" style="border-color:#b23a48" aria-label="row 1, column 1" /><input type="number" step="1" id="ind-01" value="2" style="border-color:#2b5ea7" aria-label="row 1, column 2" /><input type="number" step="1" id="ind-02" value="0" style="border-color:#2e7d5b" aria-label="row 1, column 3" /><input type="number" step="1" id="ind-10" value="0" style="border-color:#b23a48" aria-label="row 2, column 1" /><input type="number" step="1" id="ind-11" value="1" style="border-color:#2b5ea7" aria-label="row 2, column 2" /><input type="number" step="1" id="ind-12" value="1" style="border-color:#2e7d5b" aria-label="row 2, column 3" /><input type="number" step="1" id="ind-20" value="1" style="border-color:#b23a48" aria-label="row 3, column 1" /><input type="number" step="1" id="ind-21" value="3" style="border-color:#2b5ea7" aria-label="row 3, column 2" /><input type="number" step="1" id="ind-22" value="1" style="border-color:#2e7d5b" aria-label="row 3, column 3" /></div>
+                    <div class="frames-buttons">
+                      <button type="button" id="ind-p1">Independent</button>
+                      <button type="button" id="ind-p2">v₃ = v₁ + v₂</button>
+                      <button type="button" id="ind-p3">Two parallel</button>
+                      <button type="button" id="ind-p4">1 to 9</button>
+                    </div>
+                    <div class="frames-readout" id="ind-verdict" aria-live="polite"></div>
+                    <div class="rr-steps" id="ind-steps"></div>
+                    <p class="frames-note">Put the vectors as columns and row reduce: a pivot in every column means the only solution of <em>c</em>₁v₁ + <em>c</em>₂v₂ + <em>c</em>₃v₃ = 0 is the trivial one. In the picture the gold set is their span: a line, a plane, or (shaded green) all of &#8477;&sup3;.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>&#8477;&sup2;: Adding and Scaling</strong>
+                <span class="credit">The first vector space &middot; drag <em>u</em> and <em>v</em></span>
+                <canvas id="r2-canvas" width="300" height="260" aria-label="Two vectors in the plane, their sum by the parallelogram rule and a multiple"></canvas>
+                <div class="live-controls"><label>scalar <em>c</em> <input type="range" id="r2-c" min="-2" max="2" step="0.1" value="1.5" /></label></div>
+                <div class="live-read" id="r2-read"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Subspaces of &#8477;&sup3;</strong>
+                <span class="credit">Through the origin, or not &middot; drag to turn</span>
+                <canvas id="sub-canvas" width="300" height="260" class="la-3d" aria-label="A line or plane in space with two of its points and their sum"></canvas>
+                <div class="live-controls" role="radiogroup" aria-label="Set">
+                  <label><input type="radio" name="sub-mode" value="line" /> line</label>
+                  <label><input type="radio" name="sub-mode" value="plane" checked /> plane</label>
+                  <label><input type="radio" name="sub-mode" value="affine" /> shifted plane</label>
+                  <label>shift <input type="range" id="sub-d" min="-1.2" max="1.2" step="0.05" value="0.8" /></label>
+                  <button type="button" id="sub-new">New p, q</button>
+                </div>
+                <div class="live-read" id="sub-read"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Polynomials of Degree &le; 2</strong>
+                <span class="credit">Vectors that are functions &middot; coordinates and change of basis</span>
+                <canvas id="poly-canvas" width="300" height="240" aria-label="Graph of a quadratic polynomial and its components in a basis"></canvas>
+                <div class="live-controls">
+                  <label><em>a</em> <input type="range" id="poly-a" min="-2" max="2" step="0.1" value="-0.5" /></label>
+                  <label><em>b</em> <input type="range" id="poly-b" min="-2" max="2" step="0.1" value="0.8" /></label>
+                  <label><em>c</em> <input type="range" id="poly-c" min="-1.5" max="1.5" step="0.1" value="0.6" /></label>
+                  <button type="button" id="poly-basis">Basis 1, x &minus; 1, (x &minus; 1)&sup2;</button>
+                </div>
+                <div class="live-read" id="poly-read"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Solutions of <em>y</em>&Prime; + <em>y</em> = 0</strong>
+                <span class="credit">A plane of functions &middot; <em>y</em> = <em>A</em> cos <em>x</em> + <em>B</em> sin <em>x</em></span>
+                <canvas id="ode-canvas" width="300" height="240" aria-label="A solution of the harmonic oscillator equation and its coordinates"></canvas>
+                <div class="live-controls">
+                  <label><em>A</em> <input type="range" id="ode-A" min="-2" max="2" step="0.1" value="1.2" /></label>
+                  <label><em>B</em> <input type="range" id="ode-B" min="-2" max="2" step="0.1" value="-0.8" /></label>
+                </div>
+                <div class="live-read" id="ode-read"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Vector Space &#120125;<sub>2</sub>&sup3;</strong>
+                <span class="credit">Eight vectors on a cube &middot; click points to choose generators</span>
+                <canvas id="f2-canvas" width="300" height="260" class="la-click" aria-label="The eight vectors of the three-dimensional space over the field with two elements, with the span of the chosen generators"></canvas>
+                <div class="live-controls"><button type="button" id="f2-clear">Clear</button></div>
+                <div class="live-read" id="f2-read"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Fourier Series</strong>
+                <span class="credit">Functions as vectors in an infinite basis</span>
+                <canvas id="four-canvas" width="300" height="240" aria-label="Partial sums of a Fourier series approaching a periodic function"></canvas>
+                <div class="live-controls" role="radiogroup" aria-label="Function">
+                  <label><input type="radio" name="four-kind" value="square" checked /> square</label>
+                  <label><input type="radio" name="four-kind" value="saw" /> sawtooth</label>
+                  <label><input type="radio" name="four-kind" value="tri" /> triangle</label>
+                  <label>terms <input type="range" id="four-n" min="1" max="40" value="5" /> <span id="four-nv"></span></label>
+                </div>
+                <div class="live-read" id="four-read"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="panel-cv" class="tab-panel" role="tabpanel" tabindex="0">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-num">06</span>
             <span class="section-tag">Curriculum Vitae</span>
           </div>
           <div class="section-rule"></div>
@@ -1381,7 +1544,7 @@
       <div id="panel-ruso" class="tab-panel" role="tabpanel" tabindex="0">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">06</span>
+            <span class="section-num">07</span>
             <span class="section-tag">Ruso</span>
           </div>
           <div class="section-rule"></div>
@@ -1403,7 +1566,7 @@
       <div id="panel-presentations" class="tab-panel" role="tabpanel" tabindex="0">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">07</span>
+            <span class="section-num">08</span>
             <span class="section-tag">Presentations</span>
           </div>
           <div class="section-rule"></div>
@@ -2157,6 +2320,7 @@
         draw();
       })();
     </script>
-    <script src="gallery.js" defer></script>
+    <script src="gallery.js?v=2" defer></script>
+    <script src="students.js?v=1" defer></script>
   </body>
 </html>
