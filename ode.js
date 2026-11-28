@@ -1,7 +1,7 @@
 /* Gallery for Students: differential equations, isoclines and phase planes. */
 (function () {
   'use strict';
-  var NAVY = '#17385c', INK = '#0b1f3a', GOLD = '#a6863f', RED = '#b23a48', GREEN = '#2e7d5b', BLUE = '#2b5ea7', MUTED = '#5b6672';
+  var NAVY = '#1f4e9c', INK = '#0b1f3a', GOLD = '#e8a317', RED = '#e0475b', GREEN = '#20a36b', BLUE = '#3b82f6', MUTED = '#5b6672';
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   function $(id) { return document.getElementById(id); }
   function setup(id, w, h) {
@@ -13,7 +13,7 @@
   }
   function button(id, fn) { var b = $(id); if (b) { b.addEventListener('click', fn); } }
   function fm(x, d) { var p = Math.pow(10, d === undefined ? 2 : d), r = Math.round(x * p) / p; if (r === 0) { r = 0; } return String(r); }
-  function paper(ctx, W, H) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#f4f7fb'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  function paper(ctx, W, H) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#f1f5ff'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   function label(ctx, txt, x, y, col, font) { ctx.font = font || '11px sans-serif'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.strokeText(txt, x, y); ctx.fillStyle = col; ctx.fillText(txt, x, y); }
   function compile(src) {
     var s = String(src).toLowerCase().replace(/\s+/g, '');

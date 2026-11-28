@@ -470,6 +470,28 @@
       .rv-body { flex-direction: column; align-items: stretch; }
       .iso-text { font: inherit; font-size: 0.8rem; width: 120px; padding: 2px 5px; border: 1px solid var(--line); }
       .live-read .katex, .frames-note .katex { font-size: 1.02em; }
+      .math-grid > .formula { position: relative; border-top: 4px solid #3b82f6; background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 60%); }
+      .math-grid > .formula:nth-child(6n+2) { border-top-color: #e0475b; background: linear-gradient(180deg, #fff0f2 0%, #fffafb 60%); }
+      .math-grid > .formula:nth-child(6n+3) { border-top-color: #20a36b; background: linear-gradient(180deg, #ecfbf3 0%, #f8fefb 60%); }
+      .math-grid > .formula:nth-child(6n+4) { border-top-color: #e8a317; background: linear-gradient(180deg, #fff7e6 0%, #fffdf7 60%); }
+      .math-grid > .formula:nth-child(6n+5) { border-top-color: #8b5cf6; background: linear-gradient(180deg, #f4efff 0%, #fbf9ff 60%); }
+      .math-grid > .formula:nth-child(6n+6) { border-top-color: #0ea5a4; background: linear-gradient(180deg, #e9fbfb 0%, #f8ffff 60%); }
+      .math-grid > .formula strong, .frames-head strong { background: linear-gradient(90deg, #1f4e9c, #8b5cf6 55%, #e0475b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .stu-btn.is-on { background: linear-gradient(90deg, #1f4e9c, #8b5cf6); border-color: transparent; }
+      .live-controls button, .frames-buttons button { border-radius: 6px; }
+      .live-controls button:hover, .frames-buttons button:hover { background: linear-gradient(90deg, #1f4e9c, #8b5cf6); border-color: transparent; color: #fff; }
+      .rub-pad { display: grid; grid-template-columns: repeat(6, auto); gap: 5px; }
+      .rub-pad button { font-weight: 700; min-width: 38px; }
+      .gj-in { grid-template-columns: repeat(4, 58px); }
+      .gj-in input { width: 58px; }
+      .gj-side { min-width: 300px; }
+      .gj-box { background: #fff; border: 1px solid var(--line); border-left: 4px solid #8b5cf6; padding: 8px 12px; }
+      .gj-op { font-weight: 700; color: #5b3fc4; margin-bottom: 6px; }
+      .gj-mat { border-collapse: collapse; margin: 0 auto; font-size: 0.95rem; }
+      .gj-mat td { padding: 4px 12px; text-align: center; }
+      .gj-mat td.gj-sep { border-left: 2px solid #aab7c6; }
+      .gj-mat td.gj-piv { background: #e8a317; color: #fff; border-radius: 4px; }
+      .gj-mat tr.gj-changed td { background: #eef4ff; }
       .live-read { font-size: 0.72rem; color: var(--muted); line-height: 1.5; text-align: left; max-width: 640px; font-variant-numeric: tabular-nums; }
       .rays-readout #rays-triads { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.76rem; }
       .rays-tri { color: var(--muted); }
@@ -1355,6 +1377,44 @@
                   </div>
                 </div>
               </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Wavelets and Denoising</strong>
+                <span class="credit">Daubechies wavelets and Donoho&ndash;Johnstone shrinkage &middot; Interactive</span>
+                <canvas id="wav-canvas" width="680" height="470" class="" aria-label="A noisy test signal, its wavelet coefficients by level with the threshold, and the denoised estimate"></canvas>
+                <div class="live-controls"><label>signal <select id="wav-sig"><option value="doppler">Doppler</option><option value="blocks">Blocks</option><option value="bumps">Bumps</option><option value="heavisine">HeaviSine</option></select></label><label>wavelet <select id="wav-filter"><option value="haar">Haar</option><option value="db2">Daubechies D4</option><option value="db4" selected>Daubechies D8</option></select></label><label>noise &sigma; <input type="range" id="wav-noise" min="0" max="3" step="0.1" value="1" /> <span id="wav-noisev"></span></label><label>threshold &times; <input type="range" id="wav-k" min="0" max="2" step="0.05" value="1" /> <span id="wav-kv"></span></label><label><input type="radio" name="wav-mode" value="soft" /> soft</label><label><input type="radio" name="wav-mode" value="hard" checked /> hard</label><button type="button" id="wav-new">New noise</button></div>
+                <div class="live-read" id="wav-read" aria-live="polite"></div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>One Field, Five Readings</strong>
+                  <span class="credit">A clover, a starfish, a daisy, a jellyfish and a cat from one scalar field &middot; <a href="Galindo_One_Field_Five_Readings.pdf" target="_blank" rel="noreferrer">the paper</a> &middot; Interactive</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="ofr-canvas" width="420" height="420" class="st-canvas" style="max-width:420px" aria-label="A generative creature rendered from a contour, metaball wells and a Haar wavelet texture"></canvas>
+                  <div class="frames-side">
+                    <label class="cm-disc">creature <select id="ofr-creature"><option value="clover">Clover</option><option value="starfish">Starfish</option><option value="daisy">Daisy</option><option value="jellyfish">Jellyfish</option><option value="cat">Cat</option></select></label>
+                    <div class="frames-sliders"><label><em>k</em> <input type="range" id="ofr-k" min="2" max="9" step="1" value="3" /> <span id="ofr-kv"></span></label><label><em>m</em> <input type="range" id="ofr-m" min="1" max="9" step="1" value="2" /> <span id="ofr-mv"></span></label><label><em>a</em> <input type="range" id="ofr-a" min="0" max="0.45" step="0.01" value="0.22" /> <span id="ofr-av"></span></label><label><em>b</em> <input type="range" id="ofr-b" min="0" max="0.35" step="0.01" value="0.12" /> <span id="ofr-bv"></span></label><label>&phi; <input type="range" id="ofr-phi" min="0" max="3.14" step="0.01" value="0.35" /> <span id="ofr-phiv"></span></label><label>roughness <em>H</em> <input type="range" id="ofr-H" min="0.2" max="1" step="0.01" value="0.8" /> <span id="ofr-Hv"></span></label><label>texture &eta; <input type="range" id="ofr-eta" min="0" max="0.4" step="0.01" value="0.1" /> <span id="ofr-etav"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="ofr-seed">New texture</button></div>
+                    <p class="frames-note" id="ofr-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>The Rubik&rsquo;s Cube Group</strong>
+                  <span class="credit">Face turns, sequences and their orders &middot; <a href="Galindo_Rubik_Group.pdf" target="_blank" rel="noreferrer">notes</a> &middot; Interactive &middot; drag to turn</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="rub-canvas" width="420" height="420" class="st-canvas la-3d" style="max-width:420px" aria-label="A Rubik's cube that can be turned face by face"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-buttons rub-pad"><button type="button" class="rub-move" data-m="U">U</button><button type="button" class="rub-move" data-m="U'">U'</button><button type="button" class="rub-move" data-m="D">D</button><button type="button" class="rub-move" data-m="D'">D'</button><button type="button" class="rub-move" data-m="R">R</button><button type="button" class="rub-move" data-m="R'">R'</button><button type="button" class="rub-move" data-m="L">L</button><button type="button" class="rub-move" data-m="L'">L'</button><button type="button" class="rub-move" data-m="F">F</button><button type="button" class="rub-move" data-m="F'">F'</button><button type="button" class="rub-move" data-m="B">B</button><button type="button" class="rub-move" data-m="B'">B'</button></div>
+                    <div class="frames-buttons"><button type="button" id="rub-scramble">Scramble</button><button type="button" id="rub-reset">Solved cube</button></div>
+                    <label class="cm-disc">sequence <input type="text" id="rub-seq" value="R U R' U'" class="iso-text" aria-label="Sequence of moves" /></label>
+                    <div class="frames-buttons"><button type="button" id="rub-run">Play sequence</button><button type="button" id="rub-order">Order of the sequence</button></div>
+                    <p class="frames-note" id="rub-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Elliptic Curve</strong>
                 <span class="credit">Algebraic Geometry &middot; Interactive &middot; drag <em>P</em> and <em>Q</em> along the curve</span>
@@ -1453,6 +1513,7 @@
               <button type="button" class="stu-btn" data-sec="stu-prob">Probability</button>
               <button type="button" class="stu-btn" data-sec="stu-stats">Inferential Statistics</button>
               <button type="button" class="stu-btn" data-sec="stu-ode">Differential Equations</button>
+              <button type="button" class="stu-btn" data-sec="stu-sc">Stochastic Calculus</button>
             </div>
             <div class="stu-sec" id="stu-la">
             <h3>Linear Algebra You Can Move</h3>
@@ -1525,6 +1586,33 @@
                     <p class="frames-note">Put the vectors as columns and row reduce: a pivot in every column means the only solution of <em>c</em>₁v₁ + <em>c</em>₂v₂ + <em>c</em>₃v₃ = 0 is the trivial one. In the picture the gold set is their span: a line, a plane, or (shaded green) all of &#8477;&sup3;.</p>
                   </div>
                 </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Gauss&ndash;Jordan Elimination</strong>
+                  <span class="credit">Row operations in exact fractions, step by step &middot; solve \(Ax=b\) or invert \(A\)</span>
+                </div>
+                <div class="frames-body">
+                  <div class="frames-side">
+                    <div class="frames-modes la-inline" role="radiogroup" aria-label="Task"><label><input type="radio" name="gj-mode" value="solve" checked /> solve Ax = b</label><label><input type="radio" name="gj-mode" value="inv" /> invert A</label></div>
+                    <div class="mtx-in gj-in" role="group" aria-label="Augmented matrix"><span class="mtx-h">x₁</span><span class="mtx-h">x₂</span><span class="mtx-h">x₃</span><span class="mtx-h">b</span><input type="number" step="1" id="gj-00" value="2" style="border-color:#3b82f6" aria-label="row 1, column 1" /><input type="number" step="1" id="gj-01" value="1" style="border-color:#e0475b" aria-label="row 1, column 2" /><input type="number" step="1" id="gj-02" value="-1" style="border-color:#20a36b" aria-label="row 1, column 3" /><input type="number" step="1" id="gj-03" value="8" style="border-color:#e8a317" aria-label="row 1, column 4" /><input type="number" step="1" id="gj-10" value="-3" style="border-color:#3b82f6" aria-label="row 2, column 1" /><input type="number" step="1" id="gj-11" value="-1" style="border-color:#e0475b" aria-label="row 2, column 2" /><input type="number" step="1" id="gj-12" value="2" style="border-color:#20a36b" aria-label="row 2, column 3" /><input type="number" step="1" id="gj-13" value="-11" style="border-color:#e8a317" aria-label="row 2, column 4" /><input type="number" step="1" id="gj-20" value="-2" style="border-color:#3b82f6" aria-label="row 3, column 1" /><input type="number" step="1" id="gj-21" value="1" style="border-color:#e0475b" aria-label="row 3, column 2" /><input type="number" step="1" id="gj-22" value="2" style="border-color:#20a36b" aria-label="row 3, column 3" /><input type="number" step="1" id="gj-23" value="-3" style="border-color:#e8a317" aria-label="row 3, column 4" /></div>
+                    <div class="frames-buttons"><button type="button" id="gj-p1">Unique solution</button><button type="button" id="gj-p2">Infinitely many</button><button type="button" id="gj-p3">No solution</button></div>
+                  </div>
+                  <div class="frames-side gj-side">
+                    <div class="frames-sliders"><label>step <input type="range" id="gj-step" min="0" max="1" value="1" /> <span id="gj-stepv"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="gj-prev">&larr; previous</button><button type="button" id="gj-next">next &rarr;</button></div>
+                    <div class="gj-box" id="gj-steps" aria-live="polite"></div>
+                    <div class="frames-readout" id="gj-read" aria-live="polite"></div>
+                    <p class="frames-note">Three operations do not change the solutions: swapping two rows, multiplying a row by a nonzero number, and adding a multiple of one row to another. Gauss&ndash;Jordan uses them to make a pivot \(1\) in each column (gold) with zeros above and below it, reaching the reduced row echelon form. Applied to \([A\,|\,I]\) it turns \(A\) into \(I\) and \(I\) into \(A^{-1}\), because the row operations are left multiplications by elementary matrices whose product is \(A^{-1}\).</p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Cramer&rsquo;s Rule</strong>
+                <span class="credit">Two equations, two lines, two parallelograms</span>
+                <canvas id="cramer-canvas" width="640" height="300" class="" aria-label="Two lines meeting at the solution, and the parallelograms whose areas are the determinants in Cramer rule"></canvas>
+                <div class="live-controls"><label><em>a</em> <input type="range" id="cramer-a" min="-4" max="4" step="0.1" value="2" /> <span id="cramer-av"></span></label><label><em>b</em> <input type="range" id="cramer-b" min="-4" max="4" step="0.1" value="1" /> <span id="cramer-bv"></span></label><label><em>e</em> <input type="range" id="cramer-e" min="-6" max="6" step="0.1" value="4" /> <span id="cramer-ev"></span></label><label><em>c</em> <input type="range" id="cramer-c" min="-4" max="4" step="0.1" value="-1" /> <span id="cramer-cv"></span></label><label><em>d</em> <input type="range" id="cramer-d" min="-4" max="4" step="0.1" value="2" /> <span id="cramer-dv"></span></label><label><em>f</em> <input type="range" id="cramer-f" min="-6" max="6" step="0.1" value="3" /> <span id="cramer-fv"></span></label></div>
+                <div class="live-read" id="cramer-read" aria-live="polite"></div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>&#8477;&sup2;: Adding and Scaling</strong>
@@ -1739,6 +1827,22 @@
                 <div class="live-controls"><label><input type="radio" name="test-tail" value="two" checked /> two-sided</label><label><input type="radio" name="test-tail" value="right" /> one-sided (&gt;)</label><label>true effect <input type="range" id="test-d" min="0" max="15" step="0.5" value="6" /> <span id="test-dv"></span></label><label><em>n</em> <input type="range" id="test-n" min="4" max="100" step="1" value="16" /> <span id="test-nv"></span></label><label>&alpha; <input type="range" id="test-a" min="0.005" max="0.2" step="0.005" value="0.05" /> <span id="test-av"></span></label><button type="button" id="test-sample">Draw a sample</button></div>
                 <div class="live-read" id="test-read" aria-live="polite"></div>
               </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Regression Lab</strong>
+                  <span class="credit">Least squares, inference and diagnostics &middot; drag the points</span>
+                </div>
+                <div class="frames-body rv-body">
+                  <canvas id="reglab-canvas" width="640" height="420" class="st-canvas" style="max-width:640px" aria-label="Scatter plot with least squares line, confidence and prediction bands, residuals and Cook distances"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-sliders"><label>true slope &beta;<sub>1</sub> <input type="range" id="reglab-b1" min="-2" max="2" step="0.05" value="0.6" /> <span id="reglab-b1v"></span></label><label>noise &sigma; <input type="range" id="reglab-s" min="0.2" max="5" step="0.1" value="1.5" /> <span id="reglab-sv"></span></label><label><em>n</em> <input type="range" id="reglab-n" min="8" max="120" step="1" value="30" /> <span id="reglab-nv"></span></label></div>
+                    <label><input type="checkbox" id="reglab-het" /> heteroskedastic errors</label>
+                    <div class="frames-buttons"><button type="button" id="reglab-new">New data</button><button type="button" id="reglab-rep">Repeat 500 samples</button></div>
+                    <canvas id="reglab-dist" width="300" height="200" class="st-canvas" style="max-width:300px" aria-label="Sampling distribution of the slope"></canvas>
+                    <p class="frames-note" id="reglab-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Student&rsquo;s <em>t</em></strong>
                 <span class="credit">When &sigma; is estimated</span>
@@ -1779,6 +1883,40 @@
                 <canvas id="phase-canvas" width="420" height="420" class="la-click" aria-label="Phase plane with direction field, nullclines and trajectories"></canvas>
                 <div class="live-controls"><label>system <select id="phase-sys"><option value="lin">linear x' = Ax</option><option value="pend">damped pendulum</option><option value="lv">Lotka–Volterra</option><option value="vdp">Van der Pol</option></select></label><label><em>a</em> <input type="range" id="phase-a" min="-2" max="2" step="0.1" value="0.5" /> <span id="phase-av"></span></label><label><em>b</em> <input type="range" id="phase-b" min="-2" max="2" step="0.1" value="-1" /> <span id="phase-bv"></span></label><label><em>c</em> <input type="range" id="phase-c" min="-2" max="2" step="0.1" value="1" /> <span id="phase-cv"></span></label><label><em>d</em> <input type="range" id="phase-d" min="-2" max="2" step="0.1" value="-0.5" /> <span id="phase-dv"></span></label><button type="button" id="phase-saddle">Saddle</button><button type="button" id="phase-node">Node</button><button type="button" id="phase-spiral">Spiral</button><button type="button" id="phase-centre">Centre</button><button type="button" id="phase-clear">Clear</button></div>
                 <div class="live-read" id="phase-read" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <div class="stu-sec" id="stu-sc" hidden>
+            <h3>Stochastic Calculus: Brownian Motion, It&ocirc; and Girsanov</h3>
+            <p>A Brownian motion \(W\) has independent increments \(W_t-W_s\sim N(0,t-s)\) and continuous paths. Its quadratic variation is \([W]_t=t\), so in It&ocirc;&rsquo;s calculus \((dW_t)^2=dt\) and \(df(W_t)=f'(W_t)\,dW_t+\tfrac12f''(W_t)\,dt\). Changing the probability measure with the density \(\exp(-\theta W_T-\tfrac12\theta^2T)\) removes a drift \(\theta\) (Girsanov), which is how prices are computed under the risk-neutral measure. The <a href="Notas/browniano_ito_finanzas.pdf" target="_blank" rel="noreferrer">notes on Brownian motion and It&ocirc;</a> and on <a href="Galindo_Cambio_de_Medida_Radon_Nikodym.pdf" target="_blank" rel="noreferrer">change of measure</a> prove all of it.</p>
+            <div class="math-grid">
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Brownian Motion and Quadratic Variation</strong>
+                <span class="credit">Paths, the band \(\pm2\sqrt t\), and \(\sum(\Delta W)^2\to t\)</span>
+                <canvas id="bm-canvas" width="640" height="330" class="" aria-label="Brownian paths and the quadratic and total variation of one path"></canvas>
+                <div class="live-controls"><label>steps <em>n</em> <input type="range" id="bm-n" min="10" max="5000" step="10" value="500" /> <span id="bm-nv"></span></label><button type="button" id="bm-new">New paths</button></div>
+                <div class="live-read" id="bm-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>It&ocirc; against Stratonovich</strong>
+                <span class="credit">Two Riemann sums for \(\int_0^1W\,dW\)</span>
+                <canvas id="ito-canvas" width="640" height="300" class="" aria-label="Left-point and midpoint sums of the stochastic integral of W against W"></canvas>
+                <div class="live-controls"><label>partition <select id="ito-n"><option>8</option><option>32</option><option selected>128</option><option>512</option><option>2048</option></select></label><button type="button" id="ito-new">New path</button></div>
+                <div class="live-read" id="ito-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Geometric Brownian Motion and Black&ndash;Scholes</strong>
+                <span class="credit">Stock paths, the lognormal law and the price of a call</span>
+                <canvas id="gbm-canvas" width="640" height="300" class="" aria-label="Paths of geometric Brownian motion and the distribution of the final price"></canvas>
+                <div class="live-controls"><label>drift &mu; <input type="range" id="gbm-mu" min="-0.3" max="0.5" step="0.01" value="0.12" /> <span id="gbm-muv"></span></label><label>volatility &sigma; <input type="range" id="gbm-sig" min="0.05" max="0.8" step="0.01" value="0.3" /> <span id="gbm-sigv"></span></label><label>strike <em>K</em> <input type="range" id="gbm-K" min="60" max="160" step="1" value="105" /> <span id="gbm-Kv"></span></label><label>rate <em>r</em> <input type="range" id="gbm-r" min="0" max="0.15" step="0.005" value="0.04" /> <span id="gbm-rv"></span></label><button type="button" id="gbm-new">New draws</button></div>
+                <div class="live-read" id="gbm-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Girsanov&rsquo;s Theorem</strong>
+                <span class="credit">Removing a drift by changing the measure</span>
+                <canvas id="gir-canvas" width="640" height="280" class="" aria-label="Histogram of a drifted Brownian motion under P and reweighted under Q"></canvas>
+                <div class="live-controls"><label>drift &theta; <input type="range" id="gir-th" min="-2" max="2.5" step="0.05" value="1" /> <span id="gir-thv"></span></label><button type="button" id="gir-new">New draws</button></div>
+                <div class="live-read" id="gir-read" aria-live="polite"></div>
               </div>
             </div>
           </div>
@@ -2585,13 +2723,14 @@
         draw();
       })();
     </script>
-    <script src="gallery.js?v=4" defer></script>
-    <script src="students.js?v=3" defer></script>
-    <script src="prob.js?v=3" defer></script>
-    <script src="stats.js?v=2" defer></script>
-    <script src="rv.js?v=1" defer></script>
-    <script src="ode.js?v=1" defer></script>
-    <script src="research.js?v=1" defer></script>
+    <script src="gallery.js?v=5" defer></script>
+    <script src="students.js?v=4" defer></script>
+    <script src="prob.js?v=4" defer></script>
+    <script src="stats.js?v=3" defer></script>
+    <script src="rv.js?v=2" defer></script>
+    <script src="ode.js?v=2" defer></script>
+    <script src="research.js?v=2" defer></script>
+    <script src="more.js?v=3" defer></script>
     <script src="tex.js?v=1" defer></script>
     <script>
       (function () {
@@ -2602,7 +2741,7 @@
         }
         btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.sec); }); });
         var h = (location.hash || '').replace('#', '');
-        if (h === 'probability' || h === 'statistics' || h === 'equations') { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(h === 'probability' ? 'stu-prob' : h === 'equations' ? 'stu-ode' : 'stu-stats'); }
+        if (h === 'probability' || h === 'statistics' || h === 'equations' || h === 'stochastic') { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(h === 'probability' ? 'stu-prob' : h === 'equations' ? 'stu-ode' : h === 'stochastic' ? 'stu-sc' : 'stu-stats'); }
       })();
     </script>
   </body>

@@ -1,7 +1,7 @@
 /* Mathematical Gallery: interactive figures. */
 (function () {
   'use strict';
-  var NAVY = '#17385c', INK = '#0b1f3a', GOLD = '#a6863f', RED = '#b23a48', BLUE = '#2b5ea7', MUTED = '#5b6672';
+  var NAVY = '#1f4e9c', INK = '#0b1f3a', GOLD = '#e8a317', RED = '#e0475b', BLUE = '#3b82f6', MUTED = '#5b6672';
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   function $(id) { return document.getElementById(id); }
   function setup(id, w, h) {
