@@ -425,6 +425,21 @@
       #rays-canvas { width: 340px; height: 340px; max-width: 100%; cursor: grab; touch-action: none; }
       #cm-canvas { width: 340px; height: 380px; max-width: 100%; cursor: crosshair; touch-action: none; }
       #rays-canvas:focus-visible, #cm-canvas:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+      #holo-canvas { width: 320px; height: 320px; max-width: 100%; cursor: grab; touch-action: none; }
+      #holo-canvas:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+      #holo-plot { width: 100%; max-width: 360px; height: auto; background: var(--panel); border: 1px solid var(--line); }
+      .gallery-live { justify-content: flex-start; gap: 7px; }
+      .gallery-live canvas { width: 100%; max-width: 300px; height: auto; touch-action: none; background: var(--panel); border: 1px solid var(--line); }
+      .gallery-wide { grid-column: 1 / -1; }
+      .gallery-wide canvas { max-width: 640px; }
+      #ell-canvas, #zeta-canvas { cursor: crosshair; }
+      #perc-canvas { cursor: pointer; }
+      .live-controls { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; align-items: center; font-size: 0.76rem; color: var(--text); }
+      .live-controls label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+      .live-controls input[type="range"] { width: 92px; accent-color: var(--navy-2); }
+      .live-controls button { font: inherit; font-size: 0.74rem; padding: 3px 9px; border: 1px solid var(--navy-2); background: var(--panel); color: var(--navy-2); cursor: pointer; }
+      .live-controls button:hover { background: var(--navy-2); color: #fff; }
+      .live-read { font-size: 0.72rem; color: var(--muted); line-height: 1.5; text-align: left; max-width: 640px; font-variant-numeric: tabular-nums; }
       .rays-readout #rays-triads { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.76rem; }
       .rays-tri { color: var(--muted); }
       .rays-tri.is-one { color: #8a6d2c; font-weight: 700; }
@@ -1219,70 +1234,120 @@
                   </div>
                 </div>
               </div>
-              <div class="formula gallery-item">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Clebsch_Cubic.png" alt="Clebsch cubic surface" loading="lazy" />
-                <strong>Clebsch Cubic Surface</strong>
-                <span class="credit">Algebraic Geometry &middot; Wikimedia Commons</span>
+              <div class="formula frames-widget" id="holo-widget">
+                <div class="frames-head">
+                  <strong>Holonomic Memories and the Depolarization Law</strong>
+                  <span class="credit">Wilczek&ndash;Zee transport under Brownian rotation of the Hamiltonian &middot; Interactive &middot; drag the ball to turn it</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="holo-canvas" width="320" height="320" tabindex="0" aria-label="Bloch ball with the Bloch vectors of many transported states and their mean, which contracts at the rate of the depolarization law"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-modes" role="radiogroup" aria-label="Symmetry class">
+                      <label><input type="radio" name="holo-beta" value="1" /> Real, SO(<em>N</em>), &beta; = 1</label>
+                      <label><input type="radio" name="holo-beta" value="2" checked /> Complex, SU(<em>N</em>), &beta; = 2</label>
+                      <label><input type="radio" name="holo-beta" value="4" /> Quaternionic, Sp(<em>N</em>), &beta; = 4</label>
+                    </div>
+                    <div class="frames-sliders">
+                      <label><em>N</em> <input type="range" id="holo-N" min="3" max="7" value="4" /> <span id="holo-Nv"></span></label>
+                    </div>
+                    <canvas id="holo-plot" width="340" height="150" aria-label="Logarithm of the mean Bloch vector against time, with the line of the law"></canvas>
+                    <div class="frames-readout" aria-live="polite">
+                      <div id="holo-rate"></div>
+                      <div class="frames-sum" id="holo-fit"></div>
+                    </div>
+                    <div class="frames-buttons">
+                      <button type="button" id="holo-run">Pause</button>
+                      <button type="button" id="holo-reset">New initial state</button>
+                    </div>
+                    <p class="frames-note" id="holo-note"></p>
+                  </div>
+                </div>
               </div>
-              <div class="formula gallery-item">
-                <img src="Elliptic_Curve_Mila.png" alt="Elliptic curve y^2 = x^3 - x, illustrated for the Mila y las olas notes" loading="lazy" />
+              <div class="formula gallery-item gallery-live gallery-wide" id="pca-widget">
+                <strong>Significant Is Not Reproducible</strong>
+                <span class="credit">Principal components from the eigenvalue spectrum &middot; stabPCA, with Enrique Hern&aacute;ndez-Lemus &middot; Interactive</span>
+                <canvas id="pca-canvas" width="600" height="250" aria-label="Sample eigenvalues against the Marchenko-Pastur edge, and predicted against observed split-half overlaps of the principal components"></canvas>
+                <div class="live-controls">
+                  <label>observations <em>n</em> <input type="range" id="pca-n" min="100" max="2000" step="20" value="400" /> <span id="pca-nv"></span></label>
+                  <label>gap &lambda;<sub>3</sub> &minus; &lambda;<sub>4</sub> <input type="range" id="pca-g" min="0.05" max="2" step="0.05" value="0.3" /> <span id="pca-gv"></span></label>
+                  <button type="button" id="pca-new">New sample</button>
+                </div>
+                <div class="live-read" id="pca-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
                 <strong>Elliptic Curve</strong>
-                <span class="credit">Algebraic Geometry &middot; Original illustration, <em>Mila y las olas</em></span>
+                <span class="credit">Algebraic Geometry &middot; Interactive &middot; drag <em>P</em> and <em>Q</em> along the curve</span>
+                <canvas id="ell-canvas" width="300" height="250" aria-label="Real points of an elliptic curve with the chord construction of the sum of two points"></canvas>
+                <div class="live-controls">
+                  <label><em>a</em> <input type="range" id="ell-a" min="-3" max="2" step="0.05" value="-1" /></label>
+                  <label><em>b</em> <input type="range" id="ell-b" min="-2" max="2" step="0.05" value="0" /></label>
+                </div>
+                <div class="live-read" id="ell-read" aria-live="polite"></div>
               </div>
-              <div class="formula gallery-item">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Torus.png" alt="Torus" loading="lazy" />
-                <strong>Torus</strong>
-                <span class="credit">Homotopy Theory &middot; Wikimedia Commons</span>
-              </div>
-              <div class="formula gallery-item">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%B6bius_Strip.jpg" alt="Möbius strip" loading="lazy" />
-                <strong>M&ouml;bius Strip</strong>
-                <span class="credit">Homotopy Theory &middot; Wikimedia Commons</span>
-              </div>
-              <div class="formula gallery-item">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2sphere_2.png" alt="2-sphere" loading="lazy" />
-                <strong>2-Sphere</strong>
-                <span class="credit">Homotopy Theory &middot; Wikimedia Commons</span>
-              </div>
-              <div class="formula gallery-item">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/RiemannKugel.svg" alt="Riemann sphere representing the projective line" loading="lazy" />
-                <strong>Riemann Sphere (&#8473;&sup1;)</strong>
-                <span class="credit">Motivic Homotopy Theory &middot; Wikimedia Commons</span>
-              </div>
-              <div class="formula gallery-item">
-                <img src="Zeta_Riemann_Domain_Coloring.png" alt="Domain-coloring portrait of the Riemann zeta function showing the pole at s=1 and the critical strip" loading="lazy" />
+              <div class="formula gallery-item gallery-live">
                 <strong>Riemann Zeta Function &zeta;(s)</strong>
-                <span class="credit">Analytic Number Theory &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
+                <span class="credit">Analytic Number Theory &middot; <em>Galer&iacute;a para Aura y Luka</em> &middot; Interactive &middot; drag to move, hover to read &zeta;(<em>s</em>)</span>
+                <canvas id="zeta-canvas" width="300" height="300" aria-label="Domain colouring of the Riemann zeta function with its zeros marked"></canvas>
+                <div class="live-controls">
+                  <button type="button" id="zeta-in">Zoom in</button>
+                  <button type="button" id="zeta-out">Zoom out</button>
+                  <button type="button" id="zeta-reset">Reset</button>
+                </div>
+                <div class="live-read" id="zeta-read" aria-live="polite"></div>
               </div>
-              <div class="formula gallery-item">
-                <img src="GUE_2x2_Eigenvalue_Repulsion.png" alt="Heat map of the joint eigenvalue density of a 2x2 GUE random matrix, showing level repulsion along the diagonal" loading="lazy" />
+              <div class="formula gallery-item gallery-live">
                 <strong>GUE Eigenvalue Repulsion</strong>
-                <span class="credit">Random Matrix Theory &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
+                <span class="credit">Random Matrix Theory &middot; <em>Galer&iacute;a para Aura y Luka</em> &middot; Interactive</span>
+                <canvas id="gue-canvas" width="300" height="210" aria-label="Density of eigenvalue pairs of 2 by 2 random matrices and the histogram of their spacings"></canvas>
+                <div class="live-controls" role="radiogroup" aria-label="Ensemble">
+                  <label><input type="radio" name="gue-beta" value="1" /> GOE</label>
+                  <label><input type="radio" name="gue-beta" value="2" checked /> GUE</label>
+                  <label><input type="radio" name="gue-beta" value="4" /> GSE</label>
+                  <button type="button" id="gue-reset">Restart</button>
+                </div>
+                <div class="live-read" id="gue-read" aria-live="polite"></div>
               </div>
-              <div class="formula gallery-item">
-                <img src="SLE_Traces_Panel.png" alt="Panel of qualitative chordal SLE traces for kappa = 2, 3, 6, 8" loading="lazy" />
+              <div class="formula gallery-item gallery-live">
                 <strong>Chordal SLE&#8342; Traces</strong>
-                <span class="credit">Conformal Probability &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
+                <span class="credit">Conformal Probability &middot; <em>Galer&iacute;a para Aura y Luka</em> &middot; Interactive &middot; Loewner evolution driven by &radic;&kappa; <em>B</em><sub><em>t</em></sub></span>
+                <canvas id="sle-canvas" width="300" height="210" aria-label="A chordal SLE trace in the upper half plane"></canvas>
+                <div class="live-controls">
+                  <label>&kappa; <input type="range" id="sle-k" min="0.5" max="8" step="0.1" value="3" /> <span id="sle-kv"></span></label>
+                  <button type="button" id="sle-new">New trace</button>
+                </div>
+                <div class="live-read" id="sle-read" aria-live="polite"></div>
               </div>
-              <div class="formula gallery-item">
-                <img src="Laminaciones_Estables.png" alt="Stylized stable lamination of the disk with non-crossing chords and a macroscopic face" loading="lazy" />
+              <div class="formula gallery-item gallery-live">
                 <strong>Stable Lamination of the Disk</strong>
-                <span class="credit">Random Geometry &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
+                <span class="credit">Random Geometry &middot; <em>Galer&iacute;a para Aura y Luka</em> &middot; Interactive &middot; coded by a Galton&ndash;Watson tree</span>
+                <canvas id="lam-canvas" width="280" height="280" aria-label="A random lamination of the disk by non-crossing chords and faces"></canvas>
+                <div class="live-controls">
+                  <label>&alpha; <input type="range" id="lam-a" min="1.1" max="2" step="0.05" value="1.7" /> <span id="lam-av"></span></label>
+                  <button type="button" id="lam-new">New lamination</button>
+                </div>
+                <div class="live-read" id="lam-read" aria-live="polite"></div>
               </div>
-              <div class="formula gallery-item">
-                <img src="Percolacion_Critica.png" alt="Critical percolation on a random triangulation with the giant cluster's interface highlighted" loading="lazy" />
+              <div class="formula gallery-item gallery-live">
                 <strong>Critical Percolation Interface</strong>
-                <span class="credit">Random Geometry &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
+                <span class="credit">Random Geometry &middot; <em>Galer&iacute;a para Aura y Luka</em> &middot; Interactive &middot; site percolation on the triangular lattice</span>
+                <canvas id="perc-canvas" width="300" height="176" aria-label="Site percolation on hexagonal cells with the exploration interface"></canvas>
+                <div class="live-controls">
+                  <label><em>p</em> <input type="range" id="perc-p" min="0.3" max="0.7" step="0.01" value="0.5" /> <span id="perc-pv"></span></label>
+                  <button type="button" id="perc-new">New sample</button>
+                </div>
+                <div class="live-read" id="perc-read" aria-live="polite"></div>
               </div>
-              <div class="formula gallery-item">
-                <img src="Random_Maps_Panel.png" alt="Panel of a random planar triangulation and its percolated version with a highlighted interface" loading="lazy" />
-                <strong>Random Maps Panel</strong>
-                <span class="credit">Random Geometry &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
-              </div>
-              <div class="formula gallery-item">
-                <img src="Wavelet_Heatmap.png" alt="Schematic wavelet scalogram showing a frequency-varying chirp ridge and a localized burst" loading="lazy" />
-                <strong>Wavelet Heatmap</strong>
-                <span class="credit">Time&ndash;Frequency Analysis &middot; Original illustration, <em>Galer&iacute;a para Aura y Luka</em></span>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Random Planar Maps</strong>
+                <span class="credit">Random Geometry &middot; <em>Galer&iacute;a para Aura y Luka</em> &middot; Interactive</span>
+                <canvas id="maps-canvas" width="600" height="330" aria-label="A random triangulation drawn by the Tutte embedding, with critical site percolation"></canvas>
+                <div class="live-controls">
+                  <label>vertices <input type="range" id="maps-n" min="60" max="900" step="10" value="400" /> <span id="maps-nv"></span></label>
+                  <button type="button" id="maps-new">New map</button>
+                  <button type="button" id="maps-recolor">New colouring</button>
+                  <button type="button" id="maps-perc">Hide percolation</button>
+                </div>
+                <div class="live-read" id="maps-read" aria-live="polite"></div>
               </div>
             </div>
           </section>
@@ -1824,25 +1889,53 @@
         var trEl = document.getElementById('rays-triads'), idEl = document.getElementById('rays-identity'), noteR = document.getElementById('rays-note');
         var pos = {};
         function lab(k) { return LBL[k] || k; }
+        function proj(v) { var w = ap(R, v); return [C + w[0]*Rp, C - w[1]*Rp, w[2]]; }
+        function arc(a, b, out) {
+          for (var i = 0; i <= 28; i++) { var t = i/28*Math.PI/2, c = Math.cos(t), sn = Math.sin(t); out.push(proj([c*a[0]+sn*b[0], c*a[1]+sn*b[1], c*a[2]+sn*b[2]])); }
+          return out;
+        }
+        function ghost(n) {
+          var u = Math.abs(n[0]) < 0.9 ? [1,0,0] : [0,1,0], d = dot(u, n);
+          u = unit([u[0]-d*n[0], u[1]-d*n[1], u[2]-d*n[2]]); var v = cross(n, u), prev = null;
+          for (var i = 0; i <= 120; i++) {
+            var t = 2*Math.PI*i/120, q = proj([Math.cos(t)*u[0]+Math.sin(t)*v[0], Math.cos(t)*u[1]+Math.sin(t)*v[1], Math.cos(t)*u[2]+Math.sin(t)*v[2]]);
+            if (prev) { ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.globalAlpha = q[2] > 0 ? 0.55 : 0.18; ctx.stroke(); }
+            prev = q;
+          }
+          ctx.globalAlpha = 1;
+        }
         function draw() {
           ctx.clearRect(0, 0, W, W);
-          ctx.beginPath(); ctx.arc(C, C, Rp, 0, 2*Math.PI); ctx.fillStyle = '#ffffff'; ctx.fill();
-          ctx.lineWidth = 1*dpr; ctx.strokeStyle = '#cbd5e0'; ctx.stroke();
-          keys.forEach(function (k) { var v = ap(R, U[k]); if (v[2] < 0) { v = [-v[0], -v[1], -v[2]]; } pos[k] = [C + v[0]*Rp, C - v[1]*Rp, v[2]]; });
-          T.forEach(function (tr, n) {
-            var sum = (val[tr[0]] + val[tr[1]] + val[tr[2]]) % 2;
-            ctx.beginPath(); ctx.moveTo(pos[tr[0]][0], pos[tr[0]][1]); ctx.lineTo(pos[tr[1]][0], pos[tr[1]][1]); ctx.lineTo(pos[tr[2]][0], pos[tr[2]][1]); ctx.closePath();
+          var g = ctx.createRadialGradient(C - Rp*0.38, C - Rp*0.42, Rp*0.05, C, C, Rp);
+          g.addColorStop(0, '#ffffff'); g.addColorStop(0.62, '#eef2f7'); g.addColorStop(1, '#cfd9e6');
+          ctx.save(); ctx.shadowColor = 'rgba(11,31,58,0.18)'; ctx.shadowBlur = 18*dpr; ctx.shadowOffsetY = 6*dpr;
+          ctx.beginPath(); ctx.arc(C, C, Rp, 0, 2*Math.PI); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+          ctx.lineWidth = 1*dpr; ctx.strokeStyle = '#b5c3d4';
+          ghost([1,0,0]); ghost([0,1,0]); ghost([0,0,1]);
+          var Fv = {};
+          keys.forEach(function (k) { var w = ap(R, U[k]); Fv[k] = w[2] < 0 ? [-U[k][0], -U[k][1], -U[k][2]] : U[k]; pos[k] = proj(Fv[k]); });
+          var order = T.map(function (tr, n) { return n; }).sort(function (x, y) {
+            var zx = pos[T[x][0]][2] + pos[T[x][1]][2] + pos[T[x][2]][2], zy = pos[T[y][0]][2] + pos[T[y][1]][2] + pos[T[y][2]][2]; return zx - zy; });
+          order.forEach(function (n) {
+            var tr = T[n], sum = (val[tr[0]] + val[tr[1]] + val[tr[2]]) % 2, pts = [];
+            arc(Fv[tr[0]], Fv[tr[1]], pts); arc(Fv[tr[1]], Fv[tr[2]], pts); arc(Fv[tr[2]], Fv[tr[0]], pts);
+            ctx.beginPath(); pts.forEach(function (q, i) { ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); ctx.closePath();
+            if (sum) { ctx.fillStyle = 'rgba(166,134,63,0.20)'; ctx.fill(); }
             ctx.setLineDash(n >= 9 ? [5*dpr, 4*dpr] : []);
-            ctx.strokeStyle = sum ? '#a6863f' : '#17385c'; ctx.globalAlpha = sum ? 0.95 : 0.45; ctx.lineWidth = (sum ? 2 : 1.2) * dpr; ctx.stroke();
+            ctx.strokeStyle = sum ? '#a6863f' : '#17385c'; ctx.globalAlpha = sum ? 0.95 : 0.5; ctx.lineWidth = (sum ? 2.2 : 1.2) * dpr; ctx.stroke();
+            ctx.globalAlpha = 1;
           });
-          ctx.setLineDash([]); ctx.globalAlpha = 1;
-          keys.forEach(function (k) {
-            var P = pos[k];
-            ctx.beginPath(); ctx.arc(P[0], P[1], 6*dpr, 0, 2*Math.PI);
-            ctx.fillStyle = val[k] ? '#a6863f' : '#ffffff'; ctx.fill();
-            ctx.lineWidth = (EXC[k] ? 2.4 : 1.4) * dpr; ctx.strokeStyle = EXC[k] ? '#b23a48' : '#0b1f3a'; ctx.stroke();
-            ctx.fillStyle = '#0b1f3a'; ctx.font = 'italic ' + (12*dpr) + 'px Georgia, serif';
-            ctx.fillText(lab(k), P[0] + 8*dpr, P[1] - 7*dpr);
+          ctx.setLineDash([]);
+          keys.slice().sort(function (x, y) { return pos[x][2] - pos[y][2]; }).forEach(function (k) {
+            var P = pos[k], r = (5 + 1.6*P[2]) * dpr;
+            ctx.save();
+            if (val[k]) { ctx.shadowColor = 'rgba(166,134,63,0.85)'; ctx.shadowBlur = 12*dpr; }
+            var gg = ctx.createRadialGradient(P[0] - r*0.35, P[1] - r*0.4, r*0.1, P[0], P[1], r);
+            if (val[k]) { gg.addColorStop(0, '#f3e2b3'); gg.addColorStop(1, '#a6863f'); } else { gg.addColorStop(0, '#ffffff'); gg.addColorStop(1, '#dfe6ef'); }
+            ctx.beginPath(); ctx.arc(P[0], P[1], r, 0, 2*Math.PI); ctx.fillStyle = gg; ctx.fill(); ctx.restore();
+            ctx.lineWidth = (EXC[k] ? 2.4 : 1.3) * dpr; ctx.strokeStyle = EXC[k] ? '#b23a48' : '#0b1f3a'; ctx.stroke();
+            ctx.font = 'italic ' + (12*dpr) + 'px Georgia, serif'; ctx.lineWidth = 3*dpr; ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+            ctx.strokeText(lab(k), P[0] + 8*dpr, P[1] - 7*dpr); ctx.fillStyle = '#0b1f3a'; ctx.fillText(lab(k), P[0] + 8*dpr, P[1] - 7*dpr);
           });
           var sums = T.map(function (tr) { return (val[tr[0]] + val[tr[1]] + val[tr[2]]) % 2; });
           trEl.innerHTML = T.map(function (tr, n) {
@@ -1895,6 +1988,14 @@
           })();
         });
         document.getElementById('rays-random').addEventListener('click', function () { keys.forEach(function (k) { val[k] = Math.random() < 0.5 ? 1 : 0; }); render(); });
+        var touched = false;
+        ['pointerdown', 'keydown'].forEach(function (ev) { cv.addEventListener(ev, function () { touched = true; }); });
+        ['rays-axis', 'rays-turn', 'rays-random', 'rays-clear'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { touched = true; }); });
+        (function idle() {
+          if (touched) { return; }
+          if (cv.offsetParent !== null) { R = orthRows(mul(rot([0,1,0], 0.004), R)); draw(); }
+          requestAnimationFrame(idle);
+        })();
         document.getElementById('rays-clear').addEventListener('click', function () { keys.forEach(function (k) { val[k] = 0; }); render(); });
         render();
       })();
@@ -1961,15 +2062,55 @@
           return path;
         }
         var formsEl = document.getElementById('cm-forms'), tauEl = document.getElementById('cm-tau'), noteC = document.getElementById('cm-note');
+        var bg = document.createElement('canvas'), bgY = null;
+        var JC = [744, 196884, 21493760, 864299970, 20245856256, 333202640600];
+        function jfast(x, y) {
+          var m = Math.exp(-2*Math.PI*y), a = 2*Math.PI*x, qr = m*Math.cos(a), qi = m*Math.sin(a);
+          var re = Math.cos(a)/m + JC[0], im = -Math.sin(a)/m, pr = qr, pi = qi;
+          for (var k = 1; k < 6; k++) { re += JC[k]*pr; im += JC[k]*pi; var t = pr*qr - pi*qi; pi = pr*qi + pi*qr; pr = t; }
+          return [re, im];
+        }
+        function hsl(h, s2, l) {
+          function f(n) { var k = (n + h*12) % 12, a = s2*Math.min(l, 1 - l); return l - a*Math.max(-1, Math.min(k - 3, 9 - k, 1)); }
+          return [255*f(0), 255*f(8), 255*f(4)];
+        }
+        function makeBg() {
+          var st = 2, w = Math.ceil(W/st), h = Math.ceil(H/st);
+          bg.width = w; bg.height = h;
+          var bc = bg.getContext('2d'), im = bc.createImageData(w, h);
+          for (var py = 0; py < h; py++) {
+            for (var px = 0; px < w; px++) {
+              var x = ix(px*st + st/2), y = iy(py*st + st/2), o = 4*(py*w + px), c;
+              if (y <= 0.01) { c = [255, 255, 255]; }
+              else {
+                var steps = 0, moved = false, k = 0;
+                while (k++ < 90) {
+                  var n = Math.round(x); if (n !== 0) { x -= n; moved = true; }
+                  var r2 = x*x + y*y;
+                  if (r2 < 1 - 1e-12) { x = -x/r2; y = y/r2; steps++; } else { break; }
+                }
+                var J = jfast(x, y), mod = Math.hypot(J[0], J[1]), hue = (Math.atan2(J[1], J[0])/(2*Math.PI) + 1) % 1;
+                var lm = Math.log(mod + 1e-12)/Math.LN2, fr = lm/2 - Math.floor(lm/2);
+                var inF = !steps && !moved, l = (inF ? 0.70 : 0.86) - 0.08*fr - (steps % 2 ? 0.035 : 0);
+                c = hsl(hue, inF ? 0.62 : 0.30, l);
+              }
+              im.data[o] = c[0]; im.data[o+1] = c[1]; im.data[o+2] = c[2]; im.data[o+3] = 255;
+            }
+          }
+          bc.putImageData(im, 0, 0); bgY = Y1;
+        }
         function draw() {
           var D = +sel.value, F = forms(D), rD = Math.sqrt(-D);
           Y1 = Math.max(2.6, rD / 2 + 0.5);
           ctx.clearRect(0, 0, W, H);
+          if (bgY !== Y1) { makeBg(); }
+          ctx.imageSmoothingEnabled = true; ctx.drawImage(bg, 0, 0, W, H);
           // fundamental domain
           ctx.beginPath(); ctx.moveTo(sx(-0.5), sy(Y1));
           for (var i = 0; i <= 60; i++) { var th = 2*Math.PI/3 - i/60*Math.PI/3; ctx.lineTo(sx(Math.cos(th)), sy(Math.sin(th))); }
-          ctx.lineTo(sx(0.5), sy(Y1)); ctx.closePath(); ctx.fillStyle = '#eef2f7'; ctx.fill();
-          ctx.lineWidth = 1.6*dpr; ctx.strokeStyle = '#17385c'; ctx.stroke();
+          ctx.lineTo(sx(0.5), sy(Y1)); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fill();
+          ctx.save(); ctx.shadowColor = 'rgba(11,31,58,0.35)'; ctx.shadowBlur = 6*dpr;
+          ctx.lineWidth = 2.2*dpr; ctx.strokeStyle = '#0b1f3a'; ctx.stroke(); ctx.restore();
           ctx.beginPath(); for (var j = 0; j <= 100; j++) { var t2 = Math.PI*j/100; ctx[j ? 'lineTo' : 'moveTo'](sx(Math.cos(t2)), sy(Math.sin(t2))); }
           ctx.lineWidth = 0.8*dpr; ctx.strokeStyle = '#cbd5e0'; ctx.stroke();
           ctx.beginPath(); ctx.moveTo(0, sy(0)); ctx.lineTo(W, sy(0)); ctx.stroke();
@@ -1985,8 +2126,10 @@
           var rows = [];
           F.forEach(function (f) {
             var x = -f[1] / (2*f[0]), y = rD / (2*f[0]), J = jinv(x, y);
-            ctx.beginPath(); ctx.arc(sx(x), sy(y), 6*dpr, 0, 2*Math.PI);
-            ctx.fillStyle = f[0] === 1 ? '#b23a48' : '#0b1f3a'; ctx.fill();
+            ctx.save(); ctx.shadowColor = 'rgba(255,255,255,0.95)'; ctx.shadowBlur = 8*dpr;
+            ctx.beginPath(); ctx.arc(sx(x), sy(y), 6.5*dpr, 0, 2*Math.PI);
+            ctx.fillStyle = f[0] === 1 ? '#b23a48' : '#0b1f3a'; ctx.fill(); ctx.restore();
+            ctx.lineWidth = 1.6*dpr; ctx.strokeStyle = '#ffffff'; ctx.stroke();
             rows.push('(' + f.join(', ') + '): &tau; = (' + (-f[1]) + ' + &radic;' + D + ')/' + (2*f[0]) + ', <em>j</em> &asymp; ' + fmt(J));
           });
           // draggable point
@@ -2014,5 +2157,6 @@
         draw();
       })();
     </script>
+    <script src="gallery.js" defer></script>
   </body>
 </html>
