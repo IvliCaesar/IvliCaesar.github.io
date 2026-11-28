@@ -455,6 +455,14 @@
       .rr-step:last-child { border-bottom: 0; }
       .rr-op { color: var(--navy-2); font-weight: 600; }
       .rel { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--navy-2); white-space: nowrap; }
+      .stu-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .stu-btn { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 9px 18px; border: 1.5px solid var(--navy-2); background: var(--panel); color: var(--navy-2); cursor: pointer; border-radius: 999px; }
+      .stu-btn:hover { background: var(--navy-tint); }
+      .stu-btn.is-on { background: var(--navy-2); color: #fff; }
+      .st-canvas { width: 100%; height: auto; touch-action: none; border: 1px solid var(--line); background: #fff; }
+      .stat-grid { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 6px; color: var(--text); font-size: 0.8rem; }
+      .stat-grid em { color: var(--muted); }
+      .tabbar { flex-wrap: wrap; }
       .live-read { font-size: 0.72rem; color: var(--muted); line-height: 1.5; text-align: left; max-width: 640px; font-variant-numeric: tabular-nums; }
       .rays-readout #rays-triads { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.76rem; }
       .rays-tri { color: var(--muted); }
@@ -1384,6 +1392,12 @@
           <div class="section-rule"></div>
 
           <section class="institutional-panel institutional-panel--gallery" id="students-gallery">
+            <div class="stu-nav" role="tablist" aria-label="Subjects">
+              <button type="button" class="stu-btn is-on" data-sec="stu-la">Linear Algebra</button>
+              <button type="button" class="stu-btn" data-sec="stu-prob">Probability</button>
+              <button type="button" class="stu-btn" data-sec="stu-stats">Inferential Statistics</button>
+            </div>
+            <div class="stu-sec" id="stu-la">
             <h3>Linear Algebra You Can Move</h3>
             <p>What the determinant measures, how to decide whether vectors are linearly independent, and what vector spaces look like. Drag the vectors, change the numbers, turn the figures in space.</p>
             <div class="math-grid">
@@ -1517,6 +1531,126 @@
                 <div class="live-read" id="four-read"></div>
               </div>
             </div>
+          </div>
+          <div class="stu-sec" id="stu-prob" hidden>
+            <h3>Probability: Urns and Classical Problems</h3>
+            <p>Urns, the Galton board, birthdays, Monty Hall, Buffon&rsquo;s needle, Bayes&rsquo; theorem and the gambler&rsquo;s ruin: simulate them and compare with the exact answer.</p>
+            <div class="math-grid">
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Drawing Balls from an Urn</strong>
+                  <span class="credit">With and without replacement, and P&oacute;lya&rsquo;s urn &middot; Interactive</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="urn-canvas" width="360" height="330" class="st-canvas" style="max-width:360px" aria-label="An urn with red and blue balls and the balls drawn from it"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-modes" role="radiogroup" aria-label="Rule"><label><input type="radio" name="urn-mode" value="with" checked /> with replacement</label><label><input type="radio" name="urn-mode" value="without" /> without replacement</label><label><input type="radio" name="urn-mode" value="polya" /> Pólya&rsquo;s urn</label></div>
+                    <div class="frames-sliders"><label>red <input type="range" id="urn-r" min="1" max="10" step="1" value="4" /> <span id="urn-rv"></span></label><label>blue <input type="range" id="urn-b" min="1" max="10" step="1" value="6" /> <span id="urn-bv"></span></label><label>draws <input type="range" id="urn-n" min="1" max="20" step="1" value="8" /> <span id="urn-nv"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="urn-one">Draw one</button><button type="button" id="urn-all">Draw all</button><button type="button" id="urn-sim">Simulate 500 urns</button><button type="button" id="urn-reset">Reset</button></div>
+                    <canvas id="urn-plot" width="360" height="190" class="st-canvas" style="max-width:360px" aria-label="Histogram of the number of red balls over many urns, with the exact distribution"></canvas>
+                    <p class="frames-note" id="urn-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Galton Board</strong>
+                <span class="credit">Binomial to normal &middot; drop balls through the pegs</span>
+                <canvas id="galton-canvas" width="300" height="330" class="" aria-label="Galton board with balls falling into bins and the normal curve"></canvas>
+                <div class="live-controls"><label>rows <input type="range" id="galton-n" min="4" max="14" step="1" value="10" /> <span id="galton-nv"></span></label><label><em>p</em> <input type="range" id="galton-p" min="0.1" max="0.9" step="0.05" value="0.5" /> <span id="galton-pv"></span></label><button type="button" id="galton-1">Drop 1</button><button type="button" id="galton-100">Drop 100</button><button type="button" id="galton-clear">Clear</button></div>
+                <div class="live-read" id="galton-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Birthday Problem</strong>
+                <span class="credit">How many people for a shared birthday?</span>
+                <canvas id="bday-canvas" width="300" height="300" class="" aria-label="Birthdays of a room of people on a calendar wheel, with the probability of a match"></canvas>
+                <div class="live-controls"><label>people <input type="range" id="bday-n" min="2" max="80" step="1" value="23" /> <span id="bday-nv"></span></label><button type="button" id="bday-new">New room</button></div>
+                <div class="live-read" id="bday-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Monty Hall</strong>
+                <span class="credit">Stay or switch? &middot; click the doors</span>
+                <canvas id="monty-canvas" width="300" height="250" class="la-click" aria-label="Three doors, one with a car, and the record of wins when staying or switching"></canvas>
+                <div class="live-controls"><button type="button" id="monty-auto">Play 1000 games</button><button type="button" id="monty-reset">Reset</button></div>
+                <div class="live-read" id="monty-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Buffon&rsquo;s Needle</strong>
+                <span class="credit">Estimating &pi; by dropping needles</span>
+                <canvas id="buffon-canvas" width="300" height="240" class="" aria-label="Needles dropped on a floor with parallel lines"></canvas>
+                <div class="live-controls"><label><em>l</em>/<em>d</em> <input type="range" id="buffon-l" min="0.2" max="1" step="0.05" value="0.8" /> <span id="buffon-lv"></span></label><button type="button" id="buffon-1">1</button><button type="button" id="buffon-100">100</button><button type="button" id="buffon-1000">1000</button><button type="button" id="buffon-clear">Clear</button></div>
+                <div class="live-read" id="buffon-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Bayes and a Medical Test</strong>
+                <span class="credit">Why most positives can be false</span>
+                <canvas id="bayes-canvas" width="300" height="250" class="" aria-label="One thousand people classified by disease and test result"></canvas>
+                <div class="live-controls"><label>prevalence <input type="range" id="bayes-prev" min="0.2" max="20" step="0.2" value="2" /> <span id="bayes-prevv"></span></label><label>sensitivity <input type="range" id="bayes-sen" min="50" max="100" step="1" value="95" /> <span id="bayes-senv"></span></label><label>specificity <input type="range" id="bayes-spe" min="50" max="100" step="1" value="95" /> <span id="bayes-spev"></span></label></div>
+                <div class="live-read" id="bayes-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Gambler&rsquo;s Ruin</strong>
+                <span class="credit">A random walk between 0 and <em>N</em></span>
+                <canvas id="ruin-canvas" width="300" height="250" class="" aria-label="Random walk paths of a gambler ending at 0 or N"></canvas>
+                <div class="live-controls"><label><em>p</em> <input type="range" id="ruin-p" min="0.3" max="0.7" step="0.01" value="0.48" /> <span id="ruin-pv"></span></label><label><em>k</em> <input type="range" id="ruin-k" min="1" max="19" step="1" value="10" /> <span id="ruin-kv"></span></label><label><em>N</em> <input type="range" id="ruin-N" min="4" max="40" step="1" value="20" /> <span id="ruin-Nv"></span></label><button type="button" id="ruin-1">1 game</button><button type="button" id="ruin-100">100 games</button></div>
+                <div class="live-read" id="ruin-read" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <div class="stu-sec" id="stu-stats" hidden>
+            <h3>Inferential Statistics: From Data to Decisions</h3>
+            <p>From describing a sample to estimating with confidence and testing hypotheses: every figure draws new data each time you ask.</p>
+            <div class="math-grid">
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>1 &middot; Describing Data</strong>
+                <span class="credit">Histogram, box plot, mean, median and spread &middot; drag points, click to add, double-click to remove</span>
+                <canvas id="desc-canvas" width="640" height="300" aria-label="A sample as dots with its histogram, box plot, mean and median"></canvas>
+                <div class="live-controls"><button type="button" id="desc-normal">Symmetric sample</button><button type="button" id="desc-skew">Skewed sample</button><button type="button" id="desc-out">With an outlier</button></div>
+                <div class="live-read" id="desc-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>2 &middot; The Sampling Distribution of the Mean</strong>
+                <span class="credit">From any population to the normal curve &middot; the central limit theorem</span>
+                <canvas id="clt-canvas" width="640" height="330" aria-label="A population, a sample from it and the histogram of many sample means"></canvas>
+                <div class="live-controls"><label><input type="radio" name="clt-pop" value="unif" /> uniform</label><label><input type="radio" name="clt-pop" value="expo" checked /> exponential</label><label><input type="radio" name="clt-pop" value="bimod" /> bimodal</label><label><input type="radio" name="clt-pop" value="skew" /> lognormal</label><label>sample size <em>n</em> <input type="range" id="clt-n" min="1" max="50" step="1" value="5" /> <span id="clt-nv"></span></label><button type="button" id="clt-1">1 sample</button><button type="button" id="clt-1000">1000 samples</button><button type="button" id="clt-clear">Clear</button></div>
+                <div class="live-read" id="clt-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>3 &middot; Confidence Intervals</strong>
+                <span class="credit">What &ldquo;95% confidence&rdquo; means &middot; one hundred samples</span>
+                <canvas id="ci-canvas" width="640" height="330" aria-label="One hundred confidence intervals, those missing the true mean in red"></canvas>
+                <div class="live-controls"><label>confidence <input type="range" id="ci-level" min="80" max="99" step="1" value="95" /> <span id="ci-levelv"></span></label><label>sample size <em>n</em> <input type="range" id="ci-n" min="5" max="100" step="1" value="20" /> <span id="ci-nv"></span></label><button type="button" id="ci-100">100 more samples</button><button type="button" id="ci-1">1 more</button><button type="button" id="ci-reset">Reset</button></div>
+                <div class="live-read" id="ci-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>4 &middot; Testing a Hypothesis</strong>
+                <span class="credit">Significance level, p-value, errors of type I and II, and power</span>
+                <canvas id="test-canvas" width="640" height="300" aria-label="Sampling distributions of the mean under the null and the alternative, with rejection regions"></canvas>
+                <div class="live-controls"><label><input type="radio" name="test-tail" value="two" checked /> two-sided</label><label><input type="radio" name="test-tail" value="right" /> one-sided (&gt;)</label><label>true effect <input type="range" id="test-d" min="0" max="15" step="0.5" value="6" /> <span id="test-dv"></span></label><label><em>n</em> <input type="range" id="test-n" min="4" max="100" step="1" value="16" /> <span id="test-nv"></span></label><label>&alpha; <input type="range" id="test-a" min="0.005" max="0.2" step="0.005" value="0.05" /> <span id="test-av"></span></label><button type="button" id="test-sample">Draw a sample</button></div>
+                <div class="live-read" id="test-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Student&rsquo;s <em>t</em></strong>
+                <span class="credit">When &sigma; is estimated</span>
+                <canvas id="t-canvas" width="300" height="230" class="" aria-label="The t density against the normal density"></canvas>
+                <div class="live-controls"><label>degrees of freedom <input type="range" id="t-v" min="1" max="40" step="1" value="4" /> <span id="t-vv"></span></label></div>
+                <div class="live-read" id="t-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>Least Squares</strong>
+                <span class="credit">Fitting a line &middot; drag the points</span>
+                <canvas id="reg-canvas" width="300" height="260" class="la-3d" aria-label="Scatter plot with the least squares line and residuals"></canvas>
+                <div class="live-controls"><label>correlation <input type="range" id="reg-r" min="-0.95" max="0.95" step="0.05" value="0.7" /> <span id="reg-rv"></span></label><button type="button" id="reg-new">New data</button></div>
+                <div class="live-read" id="reg-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live">
+                <strong>The Distribution of p-values</strong>
+                <span class="credit">What 5% significance really means</span>
+                <canvas id="pv-canvas" width="300" height="230" class="" aria-label="Histogram of p-values from many tests"></canvas>
+                <div class="live-controls"><label>true effect &delta; <input type="range" id="pv-d" min="0" max="1" step="0.05" value="0" /> <span id="pv-dv"></span></label><button type="button" id="pv-1000">1000 more tests</button><button type="button" id="pv-reset">Reset</button></div>
+                <div class="live-read" id="pv-read" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
           </section>
         </div>
       </div>
@@ -2320,7 +2454,21 @@
         draw();
       })();
     </script>
-    <script src="gallery.js?v=2" defer></script>
-    <script src="students.js?v=1" defer></script>
+    <script src="gallery.js?v=3" defer></script>
+    <script src="students.js?v=2" defer></script>
+    <script src="prob.js?v=2" defer></script>
+    <script src="stats.js?v=2" defer></script>
+    <script>
+      (function () {
+        var btns = document.querySelectorAll('.stu-btn');
+        function show(id) {
+          btns.forEach(function (b) { b.classList.toggle('is-on', b.dataset.sec === id); });
+          document.querySelectorAll('.stu-sec').forEach(function (sct) { sct.hidden = sct.id !== id; });
+        }
+        btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.sec); }); });
+        var h = (location.hash || '').replace('#', '');
+        if (h === 'probability' || h === 'statistics') { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(h === 'probability' ? 'stu-prob' : 'stu-stats'); }
+      })();
+    </script>
   </body>
 </html>
