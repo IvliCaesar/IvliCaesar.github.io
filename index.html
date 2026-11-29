@@ -492,6 +492,28 @@
       .gj-mat td.gj-sep { border-left: 2px solid #aab7c6; }
       .gj-mat td.gj-piv { background: #e8a317; color: #fff; border-radius: 4px; }
       .gj-mat tr.gj-changed td { background: #eef4ff; }
+      .plot-card { align-items: stretch; }
+      .plot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+      .plot-grid .plot-full { grid-column: 1 / -1; }
+      .plotly-box { min-height: 280px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 10px rgba(31,78,156,0.08); }
+      @media (max-width: 760px) { .plot-grid { grid-template-columns: 1fr; } }
+      .dt-details { width: 100%; text-align: left; margin-top: 4px; }
+      .dt-details summary { cursor: pointer; font-weight: 700; color: #1f4e9c; font-size: 0.86rem; }
+      .dt-bar { display: flex; gap: 10px; align-items: center; margin: 8px 0; font-size: 0.8rem; }
+      .dt-q { font: inherit; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; }
+      .dt-dl { font: inherit; font-size: 0.78rem; padding: 4px 10px; border: 0; border-radius: 6px; background: linear-gradient(90deg, #1f4e9c, #8b5cf6); color: #fff; cursor: pointer; }
+      .dt-wrap { overflow-x: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+      table.dt { border-collapse: collapse; width: 100%; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+      table.dt th { position: sticky; top: 0; background: #1f4e9c; color: #fff; padding: 5px 8px; cursor: pointer; white-space: nowrap; }
+      table.dt td { padding: 3px 8px; border-bottom: 1px solid #eef2f7; white-space: nowrap; }
+      table.dt td.num { text-align: right; }
+      table.dt tr:nth-child(even) td { background: #f6f8ff; }
+      .dt-pg { font-size: 0.78rem; margin-top: 4px; }
+      .dt-pg button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 4px; cursor: pointer; }
+      .tex-note { font-size: 0.8rem; line-height: 1.6; color: #24324a; background: rgba(255,255,255,0.75); border-left: 3px solid #8b5cf6; padding: 6px 10px; text-align: left; max-width: 640px; border-radius: 0 6px 6px 0; }
+      .dw-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .dw-row canvas { width: 256px; height: 256px; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(31,78,156,0.10); }
+      .gallery-live canvas, .st-canvas, .la-canvas { border-radius: 10px; box-shadow: 0 3px 14px rgba(31,78,156,0.10); }
       .live-read { font-size: 0.72rem; color: var(--muted); line-height: 1.5; text-align: left; max-width: 640px; font-variant-numeric: tabular-nums; }
       .rays-readout #rays-triads { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.76rem; }
       .rays-tri { color: var(--muted); }
@@ -1247,6 +1269,7 @@
                       <button type="button" id="frames-mixed">Maximally mixed</button>
                     </div>
                     <p class="frames-note" id="frames-note"></p>
+                <div class="tex-note">A frame function of weight \(W\) on \(S^2\) satisfies \(f(e_1)+f(e_2)+f(e_3)=W\) on every orthonormal frame. Gleason&rsquo;s theorem: if \(f\ge0\) (or bounded), then \(f(u)=\langle\rho u,u\rangle\) for a positive operator \(\rho\) with \(\operatorname{tr}\rho=W\); a \(\{0,1\}\)-valued frame function is therefore impossible (Kochen&ndash;Specker).</div>
                   </div>
                 </div>
               </div>
@@ -1269,6 +1292,7 @@
                       <div class="frames-sum" id="rays-identity"></div>
                     </div>
                     <p class="frames-note" id="rays-note"></p>
+                <div class="tex-note">Every ray outside \(\{g,p_3,u\}\) lies in exactly two of the eleven orthogonal triads, so for any \(c\in\mathbb F_2\)-valued frame function \(\sum_{\text{triads}}(g(a)+g(b)+g(c))\equiv g(g)+g(p_3)+g(u)\pmod 2\). With all triads summing to the same constant \(c\), \(11c\equiv c\) gives the gadget identity behind the classification of \(\mathbb F_2\)-valued measures on \(\mathbb R^3\).</div>
                   </div>
                 </div>
               </div>
@@ -1288,6 +1312,7 @@
                       <div class="frames-sum" id="cm-tau"></div>
                     </div>
                     <p class="frames-note" id="cm-note"></p>
+                <div class="tex-note">A positive definite form \(ax^2+bxy+cy^2\) of discriminant \(D=b^2-4ac<0\) is reduced when \(|b|\le a\le c\); its root \(\tau=\frac{-b+\sqrt D}{2a}\) lies in the fundamental domain of \(\mathrm{SL}_2(\mathbb Z)\). There are \(h(D)\) of them, and the values \(j(\tau)\) are the roots of the class polynomial, algebraic integers generating the ring class field.</div>
                   </div>
                 </div>
               </div>
@@ -1415,6 +1440,50 @@
                   </div>
                 </div>
               </div>
+              <div class="formula gallery-item gallery-live gallery-wide plot-card">
+                <strong>Covariance Cleaning and the Minimum-Variance Portfolio</strong>
+                <span class="credit">Random matrix theory on 60 U.S. stocks, weekly, real data &middot; Interactive</span>
+                <div class="live-controls"><label>window <em>T</em> (weeks) <input type="range" id="cl-T" min="70" max="260" step="2" value="104" /> <span id="cl-Tv"></span></label><label>shrinkage &alpha; <input type="range" id="cl-a" min="0.05" max="0.9" step="0.05" value="0.4" /> <span id="cl-av"></span></label></div>
+                <div class="plot-grid"><div id="cl-spec" class="plotly-box"></div><div id="cl-oos" class="plotly-box"></div></div>
+                <div class="live-read" id="cl-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide plot-card">
+                <strong>Emerging and Developed Markets: Risk and Tails</strong>
+                <span class="credit">Nine stock indices, weekly closes 2000&ndash;2025 &middot; Interactive &middot; zoom, hover, download</span>
+                <div class="live-controls"><label>market <select id="mk-market"></select></label></div>
+                <div class="plot-grid"><div id="mk-prices" class="plotly-box plot-full"></div><div id="mk-vol" class="plotly-box"></div><div id="mk-hist" class="plotly-box"></div></div>
+                <div class="live-read" id="mk-read" aria-live="polite"></div>
+                <details class="dt-details"><summary>Risk metrics by market (table, CSV)</summary><div id="mk-table" class="dt-box"></div></details>
+                <details class="dt-details"><summary>Weekly closes (table, CSV)</summary><div id="mk-data" class="dt-box"></div></details>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Which Channels Should an RGB Camera Add?</strong>
+                <span class="credit">D-optimal design of a fourth channel for spectral reflectance &middot; with &Oacute;scar Amador &middot; Interactive</span>
+                <canvas id="rgbd-canvas" width="640" height="380" class="" aria-label="Camera sensitivities with an added channel, the D-optimal gain by centre wavelength, and a reconstructed reflectance spectrum"></canvas>
+                <div class="live-controls"><label>camera <select id="rgbd-cam"></select></label><label>centre <input type="range" id="rgbd-c" min="400" max="720" step="10" value="500" /> <span id="rgbd-cv"></span></label><label>width <input type="range" id="rgbd-w" min="10" max="80" step="5" value="30" /> <span id="rgbd-wv"></span></label><label>noise &sigma; <input type="range" id="rgbd-sig" min="0.002" max="0.08" step="0.002" value="0.01" /> <span id="rgbd-sigv"></span></label><label>patch <select id="rgbd-patch"></select></label></div>
+                <div class="live-read" id="rgbd-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Draw, then Daubechies</strong>
+                <span class="credit">Your drawing in the two-dimensional wavelet basis &middot; compress and denoise &middot; draw on the left panel</span>
+                <div class="dw-row"><canvas id="dw-draw" width="256" height="256" class="la-click" aria-label="Drawing canvas"></canvas><canvas id="dw-coef" width="256" height="256" aria-label="Wavelet coefficients"></canvas><canvas id="dw-rec" width="256" height="256" aria-label="Reconstruction"></canvas></div>
+                <div class="live-controls"><label><input type="radio" name="dw-ink" value="1" checked /> light ink</label><label><input type="radio" name="dw-ink" value="0.05" /> dark ink</label><label>wavelet <select id="dw-filter"><option value="haar">Haar</option><option value="db2" selected>Daubechies D4</option><option value="db4">Daubechies D8</option></select></label><label>keep <input type="range" id="dw-keep" min="0.2" max="30" step="0.1" value="3" /> <span id="dw-keepv"></span></label><label>noise <input type="range" id="dw-noise" min="0" max="0.4" step="0.01" value="0" /> <span id="dw-noisev"></span></label><button type="button" id="dw-seed">Example drawing</button><button type="button" id="dw-clear">Blank</button></div>
+                <div class="live-read" id="dw-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Map Projections and Tissot&rsquo;s Indicatrix</strong>
+                <span class="credit">Cartography: what every flat map of the Earth must sacrifice &middot; Interactive</span>
+                <canvas id="map-canvas" width="640" height="400" class="" aria-label="World map in the chosen projection with Tissot ellipses"></canvas>
+                <div class="live-controls"><label>projection <select id="map-proj"><option value="merc" selected>Mercator</option><option value="eqarea">Lambert equal-area</option><option value="moll">Mollweide</option><option value="plate">Plate carrée</option><option value="ortho">Orthographic globe</option></select></label><label>central meridian <input type="range" id="map-rot" min="-180" max="180" step="5" value="-100" /> <span id="map-rotv"></span></label></div>
+                <div class="live-read" id="map-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Von Th&uuml;nen: Bid Rents and Land Use</strong>
+                <span class="credit">Spatial economics &middot; transport costs draw rings around a market &middot; Interactive</span>
+                <canvas id="vt-canvas" width="640" height="360" class="" aria-label="Bid-rent lines and the land-use rings they produce"></canvas>
+                <div class="live-controls"><label>gardens: return <input type="range" id="vt-p1" min="1" max="20" step="0.5" value="14" /> <span id="vt-p1v"></span></label><label>cost/km <input type="range" id="vt-t1" min="0.5" max="8" step="0.1" value="4" /> <span id="vt-t1v"></span></label><label>forestry: return <input type="range" id="vt-p2" min="1" max="20" step="0.5" value="10" /> <span id="vt-p2v"></span></label><label>cost/km <input type="range" id="vt-t2" min="0.5" max="8" step="0.1" value="2" /> <span id="vt-t2v"></span></label><label>grain: return <input type="range" id="vt-p3" min="1" max="20" step="0.5" value="6" /> <span id="vt-p3v"></span></label><label>cost/km <input type="range" id="vt-t3" min="0.2" max="8" step="0.1" value="0.8" /> <span id="vt-t3v"></span></label></div>
+                <div class="live-read" id="vt-read" aria-live="polite"></div>
+              </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Elliptic Curve</strong>
                 <span class="credit">Algebraic Geometry &middot; Interactive &middot; drag <em>P</em> and <em>Q</em> along the curve</span>
@@ -1424,6 +1493,7 @@
                   <label><em>b</em> <input type="range" id="ell-b" min="-2" max="2" step="0.05" value="0" /></label>
                 </div>
                 <div class="live-read" id="ell-read" aria-live="polite"></div>
+                <div class="tex-note">An elliptic curve \(E:y^2=x^3+ax+b\) with \(\Delta=-16(4a^3+27b^2)\ne0\). The line through \(P,Q\) meets \(E\) in a third point \(R\), and \(P+Q=-R\): with \(\lambda=\frac{y_Q-y_P}{x_Q-x_P}\), \(x_{P+Q}=\lambda^2-x_P-x_Q\), \(y_{P+Q}=\lambda(x_P-x_{P+Q})-y_P\). The point at infinity \(O\) is the identity, and the law is associative: \(E\) is an abelian group.</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Riemann Zeta Function &zeta;(s)</strong>
@@ -1435,6 +1505,7 @@
                   <button type="button" id="zeta-reset">Reset</button>
                 </div>
                 <div class="live-read" id="zeta-read" aria-live="polite"></div>
+                <div class="tex-note">Domain colouring of \(\zeta(s)=\sum_{n\ge1}n^{-s}\) (\(\operatorname{Re}s>1\)), continued through the alternating series \(\eta(s)=(1-2^{1-s})\zeta(s)\) and the functional equation \(\zeta(s)=2^s\pi^{s-1}\sin\frac{\pi s}{2}\Gamma(1-s)\zeta(1-s)\). Hue is \(\arg\zeta(s)\), brightness bands are levels of \(\log|\zeta(s)|\); every zero is a point where all colours meet. The Riemann hypothesis: the nontrivial zeros lie on \(\operatorname{Re}s=\tfrac12\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>GUE Eigenvalue Repulsion</strong>
@@ -1447,6 +1518,7 @@
                   <button type="button" id="gue-reset">Restart</button>
                 </div>
                 <div class="live-read" id="gue-read" aria-live="polite"></div>
+                <div class="tex-note">For a \(2\times2\) Gaussian matrix of index \(\beta\) the eigenvalues have joint density \(\propto|\lambda_1-\lambda_2|^\beta e^{-(\lambda_1^2+\lambda_2^2)/2}\), so the spacing \(s\), normalized to mean 1, has density \(a_\beta s^\beta e^{-b_\beta s^2}\) (Wigner surmise); for GUE, \(\frac{32}{\pi^2}s^2e^{-4s^2/\pi}\). Independent levels would give \(e^{-s}\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Chordal SLE&#8342; Traces</strong>
@@ -1457,6 +1529,7 @@
                   <button type="button" id="sle-new">New trace</button>
                 </div>
                 <div class="live-read" id="sle-read" aria-live="polite"></div>
+                <div class="tex-note">Schramm&ndash;Loewner evolution: the conformal maps \(g_t\) of the upper half plane solve \(\partial_tg_t(z)=\frac{2}{g_t(z)-\sqrt\kappa B_t}\), and the trace \(\gamma\) is what they swallow. It is simple for \(\kappa\le4\), self-touching for \(4<\kappa<8\), space-filling for \(\kappa\ge8\), with Hausdorff dimension \(\min(1+\kappa/8,2)\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Stable Lamination of the Disk</strong>
@@ -1467,6 +1540,7 @@
                   <button type="button" id="lam-new">New lamination</button>
                 </div>
                 <div class="live-read" id="lam-read" aria-live="polite"></div>
+                <div class="tex-note">A Galton&ndash;Watson tree with offspring tail \(\mathbb P(\xi=k)\sim ck^{-1-\alpha}\), \(1<\alpha<2\), coded by its depth-first order: each vertex with \(k\ge2\) children gives a face whose corners are the children, placed at angles \(2\pi\cdot(\text{index})/n\). The faces never cross, and as \(n\to\infty\) the picture converges to Kortchemski&rsquo;s \(\alpha\)-stable lamination; \(\alpha=2\) gives Aldous&rsquo;s Brownian triangulation.</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Critical Percolation Interface</strong>
@@ -1477,6 +1551,7 @@
                   <button type="button" id="perc-new">New sample</button>
                 </div>
                 <div class="live-read" id="perc-read" aria-live="polite"></div>
+                <div class="tex-note">Site percolation on the triangular lattice: each hexagon is dark with probability \(p\). At \(p_c=\tfrac12\) the interface between the dark cluster of two sides and the light cluster of the other two converges to \(\mathrm{SLE}_6\) (Smirnov), of dimension \(7/4\), and the probability of a left&ndash;right crossing of a domain is conformally invariant (Cardy&rsquo;s formula).</div>
               </div>
               <div class="formula gallery-item gallery-live gallery-wide">
                 <strong>Random Planar Maps</strong>
@@ -1489,6 +1564,7 @@
                   <button type="button" id="maps-perc">Hide percolation</button>
                 </div>
                 <div class="live-read" id="maps-read" aria-live="polite"></div>
+                <div class="tex-note">A uniform triangulation of the sphere with \(n\) vertices has typical distances of order \(n^{1/4}\), and rescaled it converges to the Brownian map, a random metric space homeomorphic to the sphere with Hausdorff dimension 4 (Le Gall, Miermont). Site percolation on it is critical at \(p_c=\tfrac12\) (Angel).</div>
               </div>
             </div>
           </section>
@@ -1514,6 +1590,9 @@
               <button type="button" class="stu-btn" data-sec="stu-stats">Inferential Statistics</button>
               <button type="button" class="stu-btn" data-sec="stu-ode">Differential Equations</button>
               <button type="button" class="stu-btn" data-sec="stu-sc">Stochastic Calculus</button>
+              <button type="button" class="stu-btn" data-sec="stu-calc">Calculus</button>
+              <button type="button" class="stu-btn" data-sec="stu-fin">Finance</button>
+              <button type="button" class="stu-btn" data-sec="stu-ts">Time Series</button>
             </div>
             <div class="stu-sec" id="stu-la">
             <h3>Linear Algebra You Can Move</h3>
@@ -1614,12 +1693,49 @@
                 <div class="live-controls"><label><em>a</em> <input type="range" id="cramer-a" min="-4" max="4" step="0.1" value="2" /> <span id="cramer-av"></span></label><label><em>b</em> <input type="range" id="cramer-b" min="-4" max="4" step="0.1" value="1" /> <span id="cramer-bv"></span></label><label><em>e</em> <input type="range" id="cramer-e" min="-6" max="6" step="0.1" value="4" /> <span id="cramer-ev"></span></label><label><em>c</em> <input type="range" id="cramer-c" min="-4" max="4" step="0.1" value="-1" /> <span id="cramer-cv"></span></label><label><em>d</em> <input type="range" id="cramer-d" min="-4" max="4" step="0.1" value="2" /> <span id="cramer-dv"></span></label><label><em>f</em> <input type="range" id="cramer-f" min="-6" max="6" step="0.1" value="3" /> <span id="cramer-fv"></span></label></div>
                 <div class="live-read" id="cramer-read" aria-live="polite"></div>
               </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Eigenvalues and Eigenvectors</strong>
+                  <span class="credit">\(Av=\lambda v\): the directions a matrix only stretches &middot; drag \(v\)</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="eig-canvas" width="420" height="420" class="st-canvas la-click" style="max-width:420px" aria-label="Unit circle, its image ellipse, a vector and its image"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-sliders"><label><em>a</em> <input type="range" id="eig-a" min="-3" max="3" step="0.1" value="2" /> <span id="eig-av"></span></label><label><em>b</em> <input type="range" id="eig-b" min="-3" max="3" step="0.1" value="1" /> <span id="eig-bv"></span></label><label><em>c</em> <input type="range" id="eig-c" min="-3" max="3" step="0.1" value="0.5" /> <span id="eig-cv"></span></label><label><em>d</em> <input type="range" id="eig-d" min="-3" max="3" step="0.1" value="1.2" /> <span id="eig-dv"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="eig-power">Power iteration</button><button type="button" id="eig-sym">Symmetric</button><button type="button" id="eig-shear">Shear</button><button type="button" id="eig-rot">Rotation</button><button type="button" id="eig-proj">Projection</button></div>
+                    <p class="frames-note" id="eig-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula frames-widget">
+                <div class="frames-head">
+                  <strong>Principal Component Analysis</strong>
+                  <span class="credit">The eigenvectors of the covariance matrix &middot; drag the points</span>
+                </div>
+                <div class="frames-body">
+                  <canvas id="pca2-canvas" width="420" height="420" class="st-canvas la-click" style="max-width:420px" aria-label="A point cloud with its principal axes"></canvas>
+                  <div class="frames-side">
+                    <div class="frames-sliders"><label>correlation <input type="range" id="pca2-r" min="-0.95" max="0.95" step="0.05" value="0.7" /> <span id="pca2-rv"></span></label><label>spread of <em>x</em> <input type="range" id="pca2-s" min="0.5" max="2" step="0.05" value="1.3" /> <span id="pca2-sv"></span></label></div>
+                    <div class="frames-buttons"><button type="button" id="pca2-new">New sample</button><button type="button" id="pca2-proj">Projections on/off</button></div>
+                    <p class="frames-note" id="pca2-read" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide plot-card">
+                <strong>PCA of Real Data: Nine Stock Markets</strong>
+                <span class="credit">Scree plot and loadings of the correlation matrix of weekly returns</span>
+                <div class="live-controls"></div>
+                <div class="plot-grid"><div id="pcam-scree" class="plotly-box"></div><div id="pcam-load" class="plotly-box"></div></div>
+                <div class="live-read" id="pcam-read" aria-live="polite"></div>
+                <details class="dt-details"><summary>Loadings (table, CSV)</summary><div id="pcam-table" class="dt-box"></div></details>
+              </div>
               <div class="formula gallery-item gallery-live">
                 <strong>&#8477;&sup2;: Adding and Scaling</strong>
                 <span class="credit">The first vector space &middot; drag <em>u</em> and <em>v</em></span>
                 <canvas id="r2-canvas" width="300" height="260" aria-label="Two vectors in the plane, their sum by the parallelogram rule and a multiple"></canvas>
                 <div class="live-controls"><label>scalar <em>c</em> <input type="range" id="r2-c" min="-2" max="2" step="0.1" value="1.5" /></label></div>
                 <div class="live-read" id="r2-read"></div>
+                <div class="tex-note">A vector space over \(\mathbb R\) is a set with \(u+v\) and \(cu\) satisfying eight axioms: \(+\) is associative and commutative with identity \(0\) and inverses \(-u\); \(c(u+v)=cu+cv\), \((c+d)u=cu+du\), \(c(du)=(cd)u\), \(1u=u\). In \(\mathbb R^2\), \(u+v\) is the diagonal of the parallelogram on \(u,v\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Subspaces of &#8477;&sup3;</strong>
@@ -1633,6 +1749,7 @@
                   <button type="button" id="sub-new">New p, q</button>
                 </div>
                 <div class="live-read" id="sub-read"></div>
+                <div class="tex-note">A subset \(W\subseteq\mathbb R^3\) is a subspace if \(0\in W\) and \(u+v,\ cu\in W\) for \(u,v\in W\). The subspaces are \(\{0\}\), lines and planes through the origin, and \(\mathbb R^3\); a plane \(n\cdot x=d\) with \(d\ne0\) is an affine subspace, a translate, but not a subspace.</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Polynomials of Degree &le; 2</strong>
@@ -1645,6 +1762,7 @@
                   <button type="button" id="poly-basis">Basis 1, x &minus; 1, (x &minus; 1)&sup2;</button>
                 </div>
                 <div class="live-read" id="poly-read"></div>
+                <div class="tex-note">\(P_2=\{a+bx+cx^2\}\) is a vector space of dimension 3 with basis \(\{1,x,x^2\}\). In the basis \(\{1,x-1,(x-1)^2\}\) the coordinates are the Taylor coefficients at 1: \(p(1),\ p'(1),\ p''(1)/2\), that is \((a+b+c,\ b+2c,\ c)\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Solutions of <em>y</em>&Prime; + <em>y</em> = 0</strong>
@@ -1655,6 +1773,7 @@
                   <label><em>B</em> <input type="range" id="ode-B" min="-2" max="2" step="0.1" value="-0.8" /></label>
                 </div>
                 <div class="live-read" id="ode-read"></div>
+                <div class="tex-note">The solutions of a linear homogeneous equation of order \(n\) form a vector space of dimension \(n\). Here \(y=A\cos x+B\sin x=R\cos(x-\varphi)\) with \(R=\sqrt{A^2+B^2}\), \(\tan\varphi=B/A\), and \((A,B)=(y(0),y'(0))\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>The Vector Space &#120125;<sub>2</sub>&sup3;</strong>
@@ -1662,6 +1781,7 @@
                 <canvas id="f2-canvas" width="300" height="260" class="la-click" aria-label="The eight vectors of the three-dimensional space over the field with two elements, with the span of the chosen generators"></canvas>
                 <div class="live-controls"><button type="button" id="f2-clear">Clear</button></div>
                 <div class="live-read" id="f2-read"></div>
+                <div class="tex-note">Over the field \(\mathbb F_2=\{0,1\}\), the space \(\mathbb F_2^3\) has \(2^3=8\) vectors. A subspace of dimension \(d\) has \(2^d\) elements; there are \(\frac{(2^3-1)(2^3-2)}{(2^d-1)\cdots}\) of each kind: 7 lines and 7 planes, the points and lines of the Fano plane.</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Fourier Series</strong>
@@ -1674,6 +1794,7 @@
                   <label>terms <input type="range" id="four-n" min="1" max="40" value="5" /> <span id="four-nv"></span></label>
                 </div>
                 <div class="live-read" id="four-read"></div>
+                <div class="tex-note">On \(L^2[-\pi,\pi]\) with \(\langle f,g\rangle=\frac1\pi\int fg\), the functions \(\cos kx,\sin kx\) are orthonormal, and \(f\sim\frac{a_0}{2}+\sum_k(a_k\cos kx+b_k\sin kx)\) with \(b_k=\langle f,\sin kx\rangle\). For the square wave \(b_k=\frac{4}{\pi k}\) for odd \(k\); the partial sums overshoot the jump by about \(9\%\) (Gibbs).</div>
               </div>
             </div>
           </div>
@@ -1703,6 +1824,7 @@
                 <canvas id="galton-canvas" width="300" height="330" class="" aria-label="Galton board with balls falling into bins and the normal curve"></canvas>
                 <div class="live-controls"><label>rows <input type="range" id="galton-n" min="4" max="14" step="1" value="10" /> <span id="galton-nv"></span></label><label><em>p</em> <input type="range" id="galton-p" min="0.1" max="0.9" step="0.05" value="0.5" /> <span id="galton-pv"></span></label><button type="button" id="galton-1">Drop 1</button><button type="button" id="galton-100">Drop 100</button><button type="button" id="galton-clear">Clear</button></div>
                 <div class="live-read" id="galton-read" aria-live="polite"></div>
+                <div class="tex-note">After \(n\) rows the bin is \(K\sim\mathrm{Bin}(n,p)\), \(\mathbb P(K=k)=\binom nk p^k(1-p)^{n-k}\). De Moivre&ndash;Laplace: \(\frac{K-np}{\sqrt{np(1-p)}}\) is approximately \(N(0,1)\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>The Birthday Problem</strong>
@@ -1710,6 +1832,7 @@
                 <canvas id="bday-canvas" width="300" height="300" class="" aria-label="Birthdays of a room of people on a calendar wheel, with the probability of a match"></canvas>
                 <div class="live-controls"><label>people <input type="range" id="bday-n" min="2" max="80" step="1" value="23" /> <span id="bday-nv"></span></label><button type="button" id="bday-new">New room</button></div>
                 <div class="live-read" id="bday-read" aria-live="polite"></div>
+                <div class="tex-note">\(\mathbb P(\text{no match among }n)=\prod_{k=0}^{n-1}\bigl(1-\frac{k}{365}\bigr)\approx e^{-n(n-1)/730}\), which drops below \(\tfrac12\) at \(n=23\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Monty Hall</strong>
@@ -1717,6 +1840,7 @@
                 <canvas id="monty-canvas" width="300" height="250" class="la-click" aria-label="Three doors, one with a car, and the record of wins when staying or switching"></canvas>
                 <div class="live-controls"><button type="button" id="monty-auto">Play 1000 games</button><button type="button" id="monty-reset">Reset</button></div>
                 <div class="live-read" id="monty-read" aria-live="polite"></div>
+                <div class="tex-note">By Bayes: if you picked door 1 and the host opened door 3, \(\mathbb P(\text{car}=2\mid\text{open }3)=\frac{1\cdot\frac13}{\frac12}=\frac23\), while \(\mathbb P(\text{car}=1\mid\text{open }3)=\frac{\frac12\cdot\frac13}{\frac12}=\frac13\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Buffon&rsquo;s Needle</strong>
@@ -1724,6 +1848,7 @@
                 <canvas id="buffon-canvas" width="300" height="240" class="" aria-label="Needles dropped on a floor with parallel lines"></canvas>
                 <div class="live-controls"><label><em>l</em>/<em>d</em> <input type="range" id="buffon-l" min="0.2" max="1" step="0.05" value="0.8" /> <span id="buffon-lv"></span></label><button type="button" id="buffon-1">1</button><button type="button" id="buffon-100">100</button><button type="button" id="buffon-1000">1000</button><button type="button" id="buffon-clear">Clear</button></div>
                 <div class="live-read" id="buffon-read" aria-live="polite"></div>
+                <div class="tex-note">With the needle&rsquo;s centre at distance \(Y\sim U(0,\frac d2)\) from the nearest line and angle \(\Theta\sim U(0,\frac\pi2)\), it crosses when \(Y\le\frac l2\sin\Theta\): \(\mathbb P=\frac{4}{\pi d}\int_0^{\pi/2}\frac l2\sin\theta\,d\theta=\frac{2l}{\pi d}\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Bayes and a Medical Test</strong>
@@ -1731,6 +1856,7 @@
                 <canvas id="bayes-canvas" width="300" height="250" class="" aria-label="One thousand people classified by disease and test result"></canvas>
                 <div class="live-controls"><label>prevalence <input type="range" id="bayes-prev" min="0.2" max="20" step="0.2" value="2" /> <span id="bayes-prevv"></span></label><label>sensitivity <input type="range" id="bayes-sen" min="50" max="100" step="1" value="95" /> <span id="bayes-senv"></span></label><label>specificity <input type="range" id="bayes-spe" min="50" max="100" step="1" value="95" /> <span id="bayes-spev"></span></label></div>
                 <div class="live-read" id="bayes-read" aria-live="polite"></div>
+                <div class="tex-note">\(\mathbb P(D\mid+)=\frac{\mathbb P(+\mid D)\mathbb P(D)}{\mathbb P(+\mid D)\mathbb P(D)+\mathbb P(+\mid D^c)\mathbb P(D^c)}=\frac{\text{sens}\cdot\pi}{\text{sens}\cdot\pi+(1-\text{spec})(1-\pi)}\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>The Gambler&rsquo;s Ruin</strong>
@@ -1738,6 +1864,7 @@
                 <canvas id="ruin-canvas" width="300" height="250" class="" aria-label="Random walk paths of a gambler ending at 0 or N"></canvas>
                 <div class="live-controls"><label><em>p</em> <input type="range" id="ruin-p" min="0.3" max="0.7" step="0.01" value="0.48" /> <span id="ruin-pv"></span></label><label><em>k</em> <input type="range" id="ruin-k" min="1" max="19" step="1" value="10" /> <span id="ruin-kv"></span></label><label><em>N</em> <input type="range" id="ruin-N" min="4" max="40" step="1" value="20" /> <span id="ruin-Nv"></span></label><button type="button" id="ruin-1">1 game</button><button type="button" id="ruin-100">100 games</button></div>
                 <div class="live-read" id="ruin-read" aria-live="polite"></div>
+                <div class="tex-note">With \(q=1-p\), the probability \(h_k\) of reaching \(N\) from \(k\) solves \(h_k=ph_{k+1}+qh_{k-1}\), \(h_0=0,\ h_N=1\): \(h_k=\frac{1-(q/p)^k}{1-(q/p)^N}\) for \(p\ne\frac12\) and \(h_k=k/N\) for \(p=\frac12\).</div>
               </div>
             </div>
             <h3 class="stu-sub">Random Variables, Moments and Characteristic Functions</h3>
@@ -1805,6 +1932,7 @@
                 <canvas id="desc-canvas" width="640" height="300" aria-label="A sample as dots with its histogram, box plot, mean and median"></canvas>
                 <div class="live-controls"><button type="button" id="desc-normal">Symmetric sample</button><button type="button" id="desc-skew">Skewed sample</button><button type="button" id="desc-out">With an outlier</button></div>
                 <div class="live-read" id="desc-read" aria-live="polite"></div>
+                <div class="tex-note">\(\bar x=\frac1n\sum x_i\), \(s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2\), quartiles \(Q_1,Q_3\), \(\mathrm{IQR}=Q_3-Q_1\), outliers beyond \(Q_1-1.5\,\mathrm{IQR}\) or \(Q_3+1.5\,\mathrm{IQR}\); skewness \(\frac1n\sum\bigl(\frac{x_i-\bar x}{s}\bigr)^3\).</div>
               </div>
               <div class="formula gallery-item gallery-live gallery-wide">
                 <strong>2 &middot; The Sampling Distribution of the Mean</strong>
@@ -1812,6 +1940,7 @@
                 <canvas id="clt-canvas" width="640" height="330" aria-label="A population, a sample from it and the histogram of many sample means"></canvas>
                 <div class="live-controls"><label><input type="radio" name="clt-pop" value="unif" /> uniform</label><label><input type="radio" name="clt-pop" value="expo" checked /> exponential</label><label><input type="radio" name="clt-pop" value="bimod" /> bimodal</label><label><input type="radio" name="clt-pop" value="skew" /> lognormal</label><label>sample size <em>n</em> <input type="range" id="clt-n" min="1" max="50" step="1" value="5" /> <span id="clt-nv"></span></label><button type="button" id="clt-1">1 sample</button><button type="button" id="clt-1000">1000 samples</button><button type="button" id="clt-clear">Clear</button></div>
                 <div class="live-read" id="clt-read" aria-live="polite"></div>
+                <div class="tex-note">For i.i.d. \(X_i\) with mean \(\mu\) and variance \(\sigma^2\): \(\mathbb E\bar X=\mu\), \(\operatorname{Var}\bar X=\sigma^2/n\), and \(\frac{\bar X-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1)\) (central limit theorem).</div>
               </div>
               <div class="formula gallery-item gallery-live gallery-wide">
                 <strong>3 &middot; Confidence Intervals</strong>
@@ -1819,6 +1948,7 @@
                 <canvas id="ci-canvas" width="640" height="330" aria-label="One hundred confidence intervals, those missing the true mean in red"></canvas>
                 <div class="live-controls"><label>confidence <input type="range" id="ci-level" min="80" max="99" step="1" value="95" /> <span id="ci-levelv"></span></label><label>sample size <em>n</em> <input type="range" id="ci-n" min="5" max="100" step="1" value="20" /> <span id="ci-nv"></span></label><button type="button" id="ci-100">100 more samples</button><button type="button" id="ci-1">1 more</button><button type="button" id="ci-reset">Reset</button></div>
                 <div class="live-read" id="ci-read" aria-live="polite"></div>
+                <div class="tex-note">For a normal sample, \(\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}\), so \(\mathbb P\bigl(\bar X-t^*\frac{S}{\sqrt n}\le\mu\le\bar X+t^*\frac{S}{\sqrt n}\bigr)=1-\alpha\) with \(t^*=t_{n-1,1-\alpha/2}\).</div>
               </div>
               <div class="formula gallery-item gallery-live gallery-wide">
                 <strong>4 &middot; Testing a Hypothesis</strong>
@@ -1826,6 +1956,7 @@
                 <canvas id="test-canvas" width="640" height="300" aria-label="Sampling distributions of the mean under the null and the alternative, with rejection regions"></canvas>
                 <div class="live-controls"><label><input type="radio" name="test-tail" value="two" checked /> two-sided</label><label><input type="radio" name="test-tail" value="right" /> one-sided (&gt;)</label><label>true effect <input type="range" id="test-d" min="0" max="15" step="0.5" value="6" /> <span id="test-dv"></span></label><label><em>n</em> <input type="range" id="test-n" min="4" max="100" step="1" value="16" /> <span id="test-nv"></span></label><label>&alpha; <input type="range" id="test-a" min="0.005" max="0.2" step="0.005" value="0.05" /> <span id="test-av"></span></label><button type="button" id="test-sample">Draw a sample</button></div>
                 <div class="live-read" id="test-read" aria-live="polite"></div>
+                <div class="tex-note">Reject \(H_0:\mu=\mu_0\) when \(|Z|>z_{1-\alpha/2}\), \(Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\); the p-value is \(2(1-\Phi(|z|))\). Power at \(\mu_1\): \(1-\beta=\Phi\bigl(\frac{\mu_1-\mu_0}{\sigma/\sqrt n}-z_{1-\alpha/2}\bigr)+\Phi\bigl(-\frac{\mu_1-\mu_0}{\sigma/\sqrt n}-z_{1-\alpha/2}\bigr)\).</div>
               </div>
               <div class="formula frames-widget">
                 <div class="frames-head">
@@ -1849,6 +1980,7 @@
                 <canvas id="t-canvas" width="300" height="230" class="" aria-label="The t density against the normal density"></canvas>
                 <div class="live-controls"><label>degrees of freedom <input type="range" id="t-v" min="1" max="40" step="1" value="4" /> <span id="t-vv"></span></label></div>
                 <div class="live-read" id="t-read" aria-live="polite"></div>
+                <div class="tex-note">If \(Z\sim N(0,1)\) and \(V\sim\chi^2_\nu\) are independent, \(T=Z/\sqrt{V/\nu}\) has density \(\frac{\Gamma(\frac{\nu+1}2)}{\sqrt{\nu\pi}\Gamma(\frac\nu2)}(1+\frac{t^2}\nu)^{-\frac{\nu+1}2}\), which tends to the normal as \(\nu\to\infty\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>Least Squares</strong>
@@ -1856,6 +1988,7 @@
                 <canvas id="reg-canvas" width="300" height="260" class="la-3d" aria-label="Scatter plot with the least squares line and residuals"></canvas>
                 <div class="live-controls"><label>correlation <input type="range" id="reg-r" min="-0.95" max="0.95" step="0.05" value="0.7" /> <span id="reg-rv"></span></label><button type="button" id="reg-new">New data</button></div>
                 <div class="live-read" id="reg-read" aria-live="polite"></div>
+                <div class="tex-note">\(\hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}\), \(\hat\beta_0=\bar y-\hat\beta_1\bar x\), \(R^2=1-\frac{\mathrm{SSE}}{\mathrm{SST}}=r^2\).</div>
               </div>
               <div class="formula gallery-item gallery-live">
                 <strong>The Distribution of p-values</strong>
@@ -1863,6 +1996,7 @@
                 <canvas id="pv-canvas" width="300" height="230" class="" aria-label="Histogram of p-values from many tests"></canvas>
                 <div class="live-controls"><label>true effect &delta; <input type="range" id="pv-d" min="0" max="1" step="0.05" value="0" /> <span id="pv-dv"></span></label><button type="button" id="pv-1000">1000 more tests</button><button type="button" id="pv-reset">Reset</button></div>
                 <div class="live-read" id="pv-read" aria-live="polite"></div>
+                <div class="tex-note">If the test statistic has a continuous distribution \(F\) under \(H_0\), then \(p=1-F(T)\) is uniform on \((0,1)\) under \(H_0\): \(\mathbb P(p\le\alpha)=\alpha\).</div>
               </div>
             </div>
           </div>
@@ -1891,6 +2025,20 @@
             <p>A Brownian motion \(W\) has independent increments \(W_t-W_s\sim N(0,t-s)\) and continuous paths. Its quadratic variation is \([W]_t=t\), so in It&ocirc;&rsquo;s calculus \((dW_t)^2=dt\) and \(df(W_t)=f'(W_t)\,dW_t+\tfrac12f''(W_t)\,dt\). Changing the probability measure with the density \(\exp(-\theta W_T-\tfrac12\theta^2T)\) removes a drift \(\theta\) (Girsanov), which is how prices are computed under the risk-neutral measure. The <a href="Notas/browniano_ito_finanzas.pdf" target="_blank" rel="noreferrer">notes on Brownian motion and It&ocirc;</a> and on <a href="Galindo_Cambio_de_Medida_Radon_Nikodym.pdf" target="_blank" rel="noreferrer">change of measure</a> prove all of it.</p>
             <div class="math-grid">
               <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>The Poisson Process</strong>
+                <span class="credit">Arrivals, counts and exponential gaps &middot; simulation</span>
+                <canvas id="pp-canvas" width="640" height="400" class="" aria-label="Counting paths of a Poisson process with histograms of counts and gaps"></canvas>
+                <div class="live-controls"><label>intensity &lambda; <input type="range" id="pp-l" min="0.2" max="4" step="0.1" value="1.2" /> <span id="pp-lv"></span></label><button type="button" id="pp-1">1 more run</button><button type="button" id="pp-500">500 more runs</button></div>
+                <div class="live-read" id="pp-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Random Walks</strong>
+                <span class="credit">Paths, the walk on \(\mathbb Z^2\) and the arcsine law &middot; simulation</span>
+                <canvas id="rw-canvas" width="640" height="400" class="" aria-label="Random walk paths, a planar walk, and the distribution of the last zero"></canvas>
+                <div class="live-controls"><label><em>p</em> <input type="range" id="rw-p" min="0.3" max="0.7" step="0.01" value="0.5" /> <span id="rw-pv"></span></label><label>steps <em>n</em> <input type="range" id="rw-n" min="50" max="3000" step="50" value="1000" /> <span id="rw-nv"></span></label><button type="button" id="rw-new">New walks</button></div>
+                <div class="live-read" id="rw-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
                 <strong>Brownian Motion and Quadratic Variation</strong>
                 <span class="credit">Paths, the band \(\pm2\sqrt t\), and \(\sum(\Delta W)^2\to t\)</span>
                 <canvas id="bm-canvas" width="640" height="330" class="" aria-label="Brownian paths and the quadratic and total variation of one path"></canvas>
@@ -1917,6 +2065,90 @@
                 <canvas id="gir-canvas" width="640" height="280" class="" aria-label="Histogram of a drifted Brownian motion under P and reweighted under Q"></canvas>
                 <div class="live-controls"><label>drift &theta; <input type="range" id="gir-th" min="-2" max="2.5" step="0.05" value="1" /> <span id="gir-thv"></span></label><button type="button" id="gir-new">New draws</button></div>
                 <div class="live-read" id="gir-read" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <div class="stu-sec" id="stu-calc" hidden>
+            <h3>Calculus: Integrals, Derivatives and Their Applications</h3>
+            <p>The definite integral is the limit of Riemann sums, \(\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x\), and the fundamental theorem of calculus computes it with an antiderivative: \(\int_a^bf=F(b)-F(a)\) when \(F'=f\). The derivative \(f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\) is the slope of the tangent; its zeros locate maxima and minima, which in economics is the rule \(R'(q)=C'(q)\).</p>
+            <div class="math-grid">
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Riemann Sums</strong>
+                <span class="credit">Rectangles, trapezoids and parabolas under a curve</span>
+                <canvas id="rie-canvas" width="640" height="380" class="" aria-label="Riemann sum rectangles under the graph of a function"></canvas>
+                <div class="live-controls"><label>f(x) = <select id="rie-f"><option value="sin" selected>sin x</option><option value="cos">cos x</option><option value="sq">x²</option><option value="cub">x³ − 3x</option><option value="exp">eˣ</option><option value="sqrt">√x</option><option value="inv">1/x</option><option value="sinc">sin 3x + cos x</option><option value="custom">your own:</option></select></label><label><input type="text" id="rie-custom" value="x*sin(x)" class="iso-text" disabled aria-label="Function" /></label><label><em>a</em> <input type="range" id="rie-a" min="-3" max="3" step="0.01" value="0" /> <span id="rie-av"></span></label><label><em>b</em> <input type="range" id="rie-b" min="-3" max="6.5" step="0.01" value="6.28" /> <span id="rie-bv"></span></label><label><em>n</em> <input type="range" id="rie-n" min="1" max="200" step="1" value="12" /> <span id="rie-nv"></span></label><label><input type="radio" name="rie-m" value="left" checked /> left</label><label><input type="radio" name="rie-m" value="right" /> right</label><label><input type="radio" name="rie-m" value="mid" /> midpoint</label><label><input type="radio" name="rie-m" value="trap" /> trapezoid</label><label><input type="radio" name="rie-m" value="simpson" /> Simpson</label><label><input type="radio" name="rie-m" value="upper" /> upper</label><label><input type="radio" name="rie-m" value="lower" /> lower</label><button type="button" id="rie-play">Refine n</button></div>
+                <div class="live-read" id="rie-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Area Between Curves</strong>
+                <span class="credit">\(\int_a^b|f-g|\,dx\), with the crossings found numerically</span>
+                <canvas id="abc-canvas" width="640" height="360" class="" aria-label="The region between two curves shaded by which is on top"></canvas>
+                <div class="live-controls"><label>curves <select id="abc-pair"><option value="sc" selected>sin x and cos x</option><option value="px">x and x²</option><option value="pq">4 − x² and x + 2</option><option value="ce">eˣ and its Taylor polynomial</option><option value="cu">x³ and 4x</option></select></label><label><em>a</em> <input type="range" id="abc-a" min="0" max="6.28" step="0.01" value="0" /> <span id="abc-av"></span></label><label><em>b</em> <input type="range" id="abc-b" min="0" max="6.28" step="0.01" value="6.28" /> <span id="abc-bv"></span></label></div>
+                <div class="live-read" id="abc-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Costs, Revenues and Profit</strong>
+                <span class="credit">Break-even points, marginal analysis and the profit-maximizing quantity</span>
+                <canvas id="cost-canvas" width="640" height="420" class="" aria-label="Total cost, revenue and profit, and the marginal and average cost curves"></canvas>
+                <div class="live-controls"><label>fixed cost <em>F</em> <input type="range" id="cost-F" min="0" max="400" step="5" value="120" /> <span id="cost-Fv"></span></label><label>unit cost <em>v</em> <input type="range" id="cost-v" min="0" max="40" step="1" value="8" /> <span id="cost-vv"></span></label><label>curvature <em>c</em> <input type="range" id="cost-c" min="0.005" max="0.5" step="0.005" value="0.05" /> <span id="cost-cv"></span></label><label>price / demand intercept <input type="range" id="cost-a" min="5" max="80" step="1" value="40" /> <span id="cost-av"></span></label><label>demand slope <input type="range" id="cost-b" min="0.01" max="1" step="0.01" value="0.2" /> <span id="cost-bv"></span></label><label><input type="checkbox" id="cost-comp" /> perfect competition (fixed price)</label></div>
+                <div class="live-read" id="cost-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>The Derivative</strong>
+                <span class="credit">Secants become the tangent as \(h\to0\) &middot; click to move the point</span>
+                <canvas id="der-canvas" width="640" height="360" class="la-click" aria-label="A function with a secant line, the tangent line and the derivative function"></canvas>
+                <div class="live-controls"><label>f(x) = <select id="der-f"><option value="sin" selected>sin x</option><option value="cos">cos x</option><option value="sq">x²</option><option value="cub">x³ − 3x</option><option value="exp">eˣ</option><option value="sqrt">√x</option><option value="inv">1/x</option><option value="sinc">sin 3x + cos x</option></select></label><label>log₁₀ h <input type="range" id="der-h" min="-3" max="0.5" step="0.05" value="0" /> <span id="der-hv"></span></label></div>
+                <div class="live-read" id="der-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Newton&rsquo;s Method</strong>
+                <span class="credit">Solving \(f(x)=0\) with tangent lines &middot; click to choose the starting point</span>
+                <canvas id="newt-canvas" width="640" height="360" class="la-click" aria-label="Newton iterates drawn as tangent lines to the graph"></canvas>
+                <div class="live-controls"><label>equation <select id="newt-f"><option value="sq" selected>x² − 2 (√2)</option><option value="cx">cos x − x</option><option value="ex">eˣ − 3 (log 3)</option><option value="cyc">x³ − 2x + 2 (a trap)</option></select></label></div>
+                <div class="live-read" id="newt-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide">
+                <strong>Optimization: the Open Box</strong>
+                <span class="credit">Cut the corners, fold, maximize the volume</span>
+                <canvas id="box-canvas" width="640" height="340" class="" aria-label="A sheet with its corners cut, the folded box and the volume function"></canvas>
+                <div class="live-controls"><label>cut <em>x</em> <input type="range" id="box-x" min="0.05" max="5" step="0.01" value="1.5" /> <span id="box-xv"></span></label><label>length <em>L</em> <input type="range" id="box-L" min="4" max="20" step="1" value="12" /> <span id="box-Lv"></span></label><label>width <em>W</em> <input type="range" id="box-W" min="4" max="20" step="1" value="8" /> <span id="box-Wv"></span></label></div>
+                <div class="live-read" id="box-read" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <div class="stu-sec" id="stu-fin" hidden>
+            <h3>Finance: Portfolios, Markowitz, Sharpe and CAPM with Real Data</h3>
+            <p>A portfolio with weights \(w\) has expected return \(\mu_p=w^\top\mu\) and variance \(\sigma_p^2=w^\top\Sigma w\). Markowitz minimizes \(\sigma_p^2\) for each target return; with a risk-free rate \(r_f\) the best risky portfolio maximizes the Sharpe ratio \((\mu_p-r_f)/\sigma_p\), and in equilibrium every asset satisfies the CAPM, \(\mathbb E[R_i]=r_f+\beta_i(\mathbb E[R_M]-r_f)\) with \(\beta_i=\operatorname{Cov}(R_i,R_M)/\operatorname{Var}R_M\). Prices are monthly adjusted closes from Yahoo Finance; the tables can be filtered, sorted and downloaded.</p>
+            <div class="math-grid">
+              <div class="formula gallery-item gallery-live gallery-wide plot-card">
+                <strong>Markowitz, Sharpe and the CAPM</strong>
+                <span class="credit">Real stocks of the Mexican Stock Exchange or of the S&amp;P 500 &middot; zoom, hover, download</span>
+                <div class="live-controls"><label>data <select id="pf-data"><option value="mx" selected>Mexico: BMV stocks and the IPC</option><option value="us">United States: large caps and the S&amp;P 500</option></select></label><label>risk-free rate <input type="range" id="pf-rf" min="0" max="12" step="0.1" value="7" /> <span id="pf-rfv"></span></label><label>CAPM for <select id="pf-stock"></select></label></div>
+                <div class="plot-grid"><div id="pf-frontier" class="plotly-box plot-full"></div><div id="pf-weights" class="plotly-box plot-full"></div><div id="pf-capm" class="plotly-box"></div><div id="pf-sml" class="plotly-box"></div></div>
+                <div class="live-read" id="pf-read" aria-live="polite"></div>
+                <details class="dt-details"><summary>Statistics by stock (table, CSV)</summary><div id="pf-stats" class="dt-box"></div></details>
+                <details class="dt-details"><summary>Monthly returns (table, CSV)</summary><div id="pf-table" class="dt-box"></div></details>
+              </div>
+            </div>
+          </div>
+          <div class="stu-sec" id="stu-ts" hidden>
+            <h3>Time Series: ARMA Models, Volatility and Forecasting</h3>
+            <p>A time series \(X_1,X_2,\dots\) is weakly stationary when its mean and its autocovariances \(\gamma(h)=\operatorname{Cov}(X_t,X_{t+h})\) do not depend on \(t\). The ARMA(\(p,q\)) model \(X_t=\sum_{i\le p}\phi_iX_{t-i}+\varepsilon_t+\sum_{j\le q}\theta_j\varepsilon_{t-j}\) is identified through the autocorrelation \(\rho(h)=\gamma(h)/\gamma(0)\) and the partial autocorrelation; prices behave like random walks, and their returns like noise whose variance comes in clusters.</p>
+            <div class="math-grid">
+              <div class="formula gallery-item gallery-live gallery-wide plot-card">
+                <strong>ARMA Processes, ACF and PACF</strong>
+                <span class="credit">Simulate, then identify</span>
+                <div class="live-controls"><label>&phi;<sub>1</sub> <input type="range" id="arma-p1" min="-1.9" max="1.9" step="0.05" value="0.6" /> <span id="arma-p1v"></span></label><label>&phi;<sub>2</sub> <input type="range" id="arma-p2" min="-0.95" max="0.95" step="0.05" value="0.2" /> <span id="arma-p2v"></span></label><label>&theta;<sub>1</sub> <input type="range" id="arma-t1" min="-0.95" max="0.95" step="0.05" value="0" /> <span id="arma-t1v"></span></label><label><em>n</em> <input type="range" id="arma-n" min="100" max="1000" step="50" value="400" /> <span id="arma-nv"></span></label><button type="button" id="arma-ar1">AR(1)</button><button type="button" id="arma-ar2">AR(2)</button><button type="button" id="arma-ma1">MA(1)</button><button type="button" id="arma-rw">Random walk</button><button type="button" id="arma-new">New noise</button></div>
+                <div class="plot-grid"><div id="arma-series" class="plotly-box plot-full"></div><div id="arma-acf" class="plotly-box"></div><div id="arma-pacf" class="plotly-box"></div></div>
+                <div class="live-read" id="arma-read" aria-live="polite"></div>
+              </div>
+              <div class="formula gallery-item gallery-live gallery-wide plot-card">
+                <strong>Real Markets: Returns, Volatility Clustering and Forecasts</strong>
+                <span class="credit">Weekly stock indices 2000&ndash;2025 &middot; zoom, hover, download</span>
+                <div class="live-controls"><label>index <select id="tsr-market"></select></label><label>horizon (weeks) <input type="range" id="tsr-h" min="4" max="104" step="4" value="52" /> <span id="tsr-hv"></span></label></div>
+                <div class="plot-grid"><div id="tsr-price" class="plotly-box"></div><div id="tsr-ret" class="plotly-box"></div><div id="tsr-acf" class="plotly-box"></div><div id="tsr-fc" class="plotly-box"></div></div>
+                <div class="live-read" id="tsr-read" aria-live="polite"></div>
+                <details class="dt-details"><summary>Weekly data (table, CSV)</summary><div id="tsr-table" class="dt-box"></div></details>
               </div>
             </div>
           </div>
@@ -2730,7 +2962,12 @@
     <script src="rv.js?v=2" defer></script>
     <script src="ode.js?v=2" defer></script>
     <script src="research.js?v=2" defer></script>
-    <script src="more.js?v=3" defer></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+    <script src="more.js?v=4" defer></script>
+    <script src="data.js?v=3" defer></script>
+    <script src="calc.js?v=1" defer></script>
+    <script src="la3.js?v=1" defer></script>
+    <script src="extra.js?v=2" defer></script>
     <script src="tex.js?v=1" defer></script>
     <script>
       (function () {
@@ -2741,7 +2978,8 @@
         }
         btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.sec); }); });
         var h = (location.hash || '').replace('#', '');
-        if (h === 'probability' || h === 'statistics' || h === 'equations' || h === 'stochastic') { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(h === 'probability' ? 'stu-prob' : h === 'equations' ? 'stu-ode' : h === 'stochastic' ? 'stu-sc' : 'stu-stats'); }
+        var MAP = { probability: 'stu-prob', statistics: 'stu-stats', equations: 'stu-ode', stochastic: 'stu-sc', calculus: 'stu-calc', finance: 'stu-fin', timeseries: 'stu-ts', algebra: 'stu-la' };
+        if (MAP[h]) { var tb = document.querySelector('[data-tab="students"]'); if (tb) { tb.click(); } show(MAP[h]); }
       })();
     </script>
   </body>
